@@ -33,3 +33,13 @@ The initial migration targets an empty database. Do not run it against an existi
 `npm run db:validate`, `npm run lint`, `npm exec -- tsc --noEmit`, `npm test`, `npm run test:e2e`, and `npm run build` cover the backend. `npm run check` and `npm run build` cover the frontend.
 
 The PostgreSQL integration tests run only when `TEST_DATABASE_URL` points to a dedicated database with migrations applied. They do not use the cloud URL from `.env`. Run `TEST_DATABASE_URL=... npm test`. They cover Clerk IDs, affected row counts, advisory locks, rollback, constraints and Registry queries.
+
+## Registry and Cloud CLI compatibility
+
+The Cloud deploy setup uses Prisma 8 and Composer in `prisma.config.ts`, `module.mjs` and `service.mjs`. The Registry runtime and schema still use Prisma ORM 7.10.1. Use `npm run db:generate`, `npm run db:validate` and `npm run db:migrate`; these explicitly invoke the `prisma-orm` package alias with `prisma.registry.config.ts`. Do not run the deploy CLI's database commands against this existing Registry schema. Migrating the runtime/schema to ORM 8 is separate work.
+
+`npm ci` and `npm run build` generate the ORM 7 client. `npm run test:e2e` rebuilds first, because its Registry contract tests exercise compiled Nest decorator metadata. Both the unit/integration and HTTP suites require `TEST_DATABASE_URL` for PostgreSQL coverage. Without it, database cases are skipped. Use a disposable migrated test database: fixtures preserve append-only audit records and must never be pointed at production.
+
+The HTTP suite substitutes only Clerk verification/profile lookup. It still runs the real guard, database membership checks, services, DTO validation and error filter. Passing it does not prove a real Clerk browser sign-in. Register the intended demo administrator through the web `/sign-up` route before running the seed command.
+
+References: [Prisma Composer configuration](https://www.prisma.io/docs/composer/getting-started), [ORM 7 generation and custom config](https://www.prisma.io/docs/cli/v7/generate).

@@ -21,8 +21,18 @@ export type certificate_operationsModel = runtime.Types.Result.DefaultSelection<
 
 export type AggregateCertificate_operations = {
   _count: Certificate_operationsCountAggregateOutputType | null
+  _avg: Certificate_operationsAvgAggregateOutputType | null
+  _sum: Certificate_operationsSumAggregateOutputType | null
   _min: Certificate_operationsMinAggregateOutputType | null
   _max: Certificate_operationsMaxAggregateOutputType | null
+}
+
+export type Certificate_operationsAvgAggregateOutputType = {
+  attempts: number | null
+}
+
+export type Certificate_operationsSumAggregateOutputType = {
+  attempts: number | null
 }
 
 export type Certificate_operationsMinAggregateOutputType = {
@@ -31,6 +41,7 @@ export type Certificate_operationsMinAggregateOutputType = {
   robot_id: string | null
   kind: string | null
   status: string | null
+  attempts: number | null
   error_code: string | null
   is_demo: boolean | null
   created_at: Date | null
@@ -42,6 +53,7 @@ export type Certificate_operationsMaxAggregateOutputType = {
   robot_id: string | null
   kind: string | null
   status: string | null
+  attempts: number | null
   error_code: string | null
   is_demo: boolean | null
   created_at: Date | null
@@ -53,6 +65,7 @@ export type Certificate_operationsCountAggregateOutputType = {
   robot_id: number
   kind: number
   status: number
+  attempts: number
   error_code: number
   is_demo: number
   created_at: number
@@ -60,12 +73,21 @@ export type Certificate_operationsCountAggregateOutputType = {
 }
 
 
+export type Certificate_operationsAvgAggregateInputType = {
+  attempts?: true
+}
+
+export type Certificate_operationsSumAggregateInputType = {
+  attempts?: true
+}
+
 export type Certificate_operationsMinAggregateInputType = {
   id?: true
   org_id?: true
   robot_id?: true
   kind?: true
   status?: true
+  attempts?: true
   error_code?: true
   is_demo?: true
   created_at?: true
@@ -77,6 +99,7 @@ export type Certificate_operationsMaxAggregateInputType = {
   robot_id?: true
   kind?: true
   status?: true
+  attempts?: true
   error_code?: true
   is_demo?: true
   created_at?: true
@@ -88,6 +111,7 @@ export type Certificate_operationsCountAggregateInputType = {
   robot_id?: true
   kind?: true
   status?: true
+  attempts?: true
   error_code?: true
   is_demo?: true
   created_at?: true
@@ -132,6 +156,18 @@ export type Certificate_operationsAggregateArgs<ExtArgs extends runtime.Types.Ex
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: Certificate_operationsAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: Certificate_operationsSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: Certificate_operationsMinAggregateInputType
@@ -162,6 +198,8 @@ export type certificate_operationsGroupByArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   _count?: Certificate_operationsCountAggregateInputType | true
+  _avg?: Certificate_operationsAvgAggregateInputType
+  _sum?: Certificate_operationsSumAggregateInputType
   _min?: Certificate_operationsMinAggregateInputType
   _max?: Certificate_operationsMaxAggregateInputType
 }
@@ -172,10 +210,13 @@ export type Certificate_operationsGroupByOutputType = {
   robot_id: string
   kind: string
   status: string
+  attempts: number
   error_code: string | null
   is_demo: boolean
   created_at: Date
   _count: Certificate_operationsCountAggregateOutputType | null
+  _avg: Certificate_operationsAvgAggregateOutputType | null
+  _sum: Certificate_operationsSumAggregateOutputType | null
   _min: Certificate_operationsMinAggregateOutputType | null
   _max: Certificate_operationsMaxAggregateOutputType | null
 }
@@ -204,6 +245,7 @@ export type certificate_operationsWhereInput = {
   robot_id?: Prisma.UuidFilter<"certificate_operations"> | string
   kind?: Prisma.StringFilter<"certificate_operations"> | string
   status?: Prisma.StringFilter<"certificate_operations"> | string
+  attempts?: Prisma.IntFilter<"certificate_operations"> | number
   error_code?: Prisma.StringNullableFilter<"certificate_operations"> | string | null
   is_demo?: Prisma.BoolFilter<"certificate_operations"> | boolean
   created_at?: Prisma.DateTimeFilter<"certificate_operations"> | Date | string
@@ -216,6 +258,7 @@ export type certificate_operationsOrderByWithRelationInput = {
   robot_id?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   error_code?: Prisma.SortOrderInput | Prisma.SortOrder
   is_demo?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -232,6 +275,7 @@ export type certificate_operationsWhereUniqueInput = Prisma.AtLeast<{
   robot_id?: Prisma.UuidFilter<"certificate_operations"> | string
   kind?: Prisma.StringFilter<"certificate_operations"> | string
   status?: Prisma.StringFilter<"certificate_operations"> | string
+  attempts?: Prisma.IntFilter<"certificate_operations"> | number
   error_code?: Prisma.StringNullableFilter<"certificate_operations"> | string | null
   is_demo?: Prisma.BoolFilter<"certificate_operations"> | boolean
   created_at?: Prisma.DateTimeFilter<"certificate_operations"> | Date | string
@@ -244,12 +288,15 @@ export type certificate_operationsOrderByWithAggregationInput = {
   robot_id?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   error_code?: Prisma.SortOrderInput | Prisma.SortOrder
   is_demo?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   _count?: Prisma.certificate_operationsCountOrderByAggregateInput
+  _avg?: Prisma.certificate_operationsAvgOrderByAggregateInput
   _max?: Prisma.certificate_operationsMaxOrderByAggregateInput
   _min?: Prisma.certificate_operationsMinOrderByAggregateInput
+  _sum?: Prisma.certificate_operationsSumOrderByAggregateInput
 }
 
 export type certificate_operationsScalarWhereWithAggregatesInput = {
@@ -261,6 +308,7 @@ export type certificate_operationsScalarWhereWithAggregatesInput = {
   robot_id?: Prisma.UuidWithAggregatesFilter<"certificate_operations"> | string
   kind?: Prisma.StringWithAggregatesFilter<"certificate_operations"> | string
   status?: Prisma.StringWithAggregatesFilter<"certificate_operations"> | string
+  attempts?: Prisma.IntWithAggregatesFilter<"certificate_operations"> | number
   error_code?: Prisma.StringNullableWithAggregatesFilter<"certificate_operations"> | string | null
   is_demo?: Prisma.BoolWithAggregatesFilter<"certificate_operations"> | boolean
   created_at?: Prisma.DateTimeWithAggregatesFilter<"certificate_operations"> | Date | string
@@ -270,6 +318,7 @@ export type certificate_operationsCreateInput = {
   id?: string
   kind: string
   status: string
+  attempts?: number
   error_code?: string | null
   is_demo?: boolean
   created_at?: Date | string
@@ -282,6 +331,7 @@ export type certificate_operationsUncheckedCreateInput = {
   robot_id: string
   kind: string
   status: string
+  attempts?: number
   error_code?: string | null
   is_demo?: boolean
   created_at?: Date | string
@@ -291,6 +341,7 @@ export type certificate_operationsUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -303,6 +354,7 @@ export type certificate_operationsUncheckedUpdateInput = {
   robot_id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -314,6 +366,7 @@ export type certificate_operationsCreateManyInput = {
   robot_id: string
   kind: string
   status: string
+  attempts?: number
   error_code?: string | null
   is_demo?: boolean
   created_at?: Date | string
@@ -323,6 +376,7 @@ export type certificate_operationsUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -334,6 +388,7 @@ export type certificate_operationsUncheckedUpdateManyInput = {
   robot_id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -350,9 +405,14 @@ export type certificate_operationsCountOrderByAggregateInput = {
   robot_id?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   error_code?: Prisma.SortOrder
   is_demo?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+}
+
+export type certificate_operationsAvgOrderByAggregateInput = {
+  attempts?: Prisma.SortOrder
 }
 
 export type certificate_operationsMaxOrderByAggregateInput = {
@@ -361,6 +421,7 @@ export type certificate_operationsMaxOrderByAggregateInput = {
   robot_id?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   error_code?: Prisma.SortOrder
   is_demo?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -372,14 +433,27 @@ export type certificate_operationsMinOrderByAggregateInput = {
   robot_id?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   error_code?: Prisma.SortOrder
   is_demo?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
+export type certificate_operationsSumOrderByAggregateInput = {
+  attempts?: Prisma.SortOrder
+}
+
 export type Certificate_operationsNullableScalarRelationFilter = {
   is?: Prisma.certificate_operationsWhereInput | null
   isNot?: Prisma.certificate_operationsWhereInput | null
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type certificate_operationsCreateNestedOneWithoutRobotsInput = {
@@ -418,6 +492,7 @@ export type certificate_operationsCreateWithoutRobotsInput = {
   id?: string
   kind: string
   status: string
+  attempts?: number
   error_code?: string | null
   is_demo?: boolean
   created_at?: Date | string
@@ -427,6 +502,7 @@ export type certificate_operationsUncheckedCreateWithoutRobotsInput = {
   id?: string
   kind: string
   status: string
+  attempts?: number
   error_code?: string | null
   is_demo?: boolean
   created_at?: Date | string
@@ -452,6 +528,7 @@ export type certificate_operationsUpdateWithoutRobotsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -461,6 +538,7 @@ export type certificate_operationsUncheckedUpdateWithoutRobotsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
   error_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -474,6 +552,7 @@ export type certificate_operationsSelect<ExtArgs extends runtime.Types.Extension
   robot_id?: boolean
   kind?: boolean
   status?: boolean
+  attempts?: boolean
   error_code?: boolean
   is_demo?: boolean
   created_at?: boolean
@@ -486,6 +565,7 @@ export type certificate_operationsSelectCreateManyAndReturn<ExtArgs extends runt
   robot_id?: boolean
   kind?: boolean
   status?: boolean
+  attempts?: boolean
   error_code?: boolean
   is_demo?: boolean
   created_at?: boolean
@@ -498,6 +578,7 @@ export type certificate_operationsSelectUpdateManyAndReturn<ExtArgs extends runt
   robot_id?: boolean
   kind?: boolean
   status?: boolean
+  attempts?: boolean
   error_code?: boolean
   is_demo?: boolean
   created_at?: boolean
@@ -510,12 +591,13 @@ export type certificate_operationsSelectScalar = {
   robot_id?: boolean
   kind?: boolean
   status?: boolean
+  attempts?: boolean
   error_code?: boolean
   is_demo?: boolean
   created_at?: boolean
 }
 
-export type certificate_operationsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "org_id" | "robot_id" | "kind" | "status" | "error_code" | "is_demo" | "created_at", ExtArgs["result"]["certificate_operations"]>
+export type certificate_operationsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "org_id" | "robot_id" | "kind" | "status" | "attempts" | "error_code" | "is_demo" | "created_at", ExtArgs["result"]["certificate_operations"]>
 export type certificate_operationsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   robots?: boolean | Prisma.robotsDefaultArgs<ExtArgs>
 }
@@ -537,6 +619,7 @@ export type $certificate_operationsPayload<ExtArgs extends runtime.Types.Extensi
     robot_id: string
     kind: string
     status: string
+    attempts: number
     error_code: string | null
     is_demo: boolean
     created_at: Date
@@ -969,6 +1052,7 @@ export interface certificate_operationsFieldRefs {
   readonly robot_id: Prisma.FieldRef<"certificate_operations", 'String'>
   readonly kind: Prisma.FieldRef<"certificate_operations", 'String'>
   readonly status: Prisma.FieldRef<"certificate_operations", 'String'>
+  readonly attempts: Prisma.FieldRef<"certificate_operations", 'Int'>
   readonly error_code: Prisma.FieldRef<"certificate_operations", 'String'>
   readonly is_demo: Prisma.FieldRef<"certificate_operations", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"certificate_operations", 'DateTime'>

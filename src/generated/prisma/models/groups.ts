@@ -381,14 +381,6 @@ export type GroupsScalarRelationFilter = {
   isNot?: Prisma.groupsWhereInput
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type groupsCreateNestedManyWithoutOrganizationsInput = {
   create?: Prisma.XOR<Prisma.groupsCreateWithoutOrganizationsInput, Prisma.groupsUncheckedCreateWithoutOrganizationsInput> | Prisma.groupsCreateWithoutOrganizationsInput[] | Prisma.groupsUncheckedCreateWithoutOrganizationsInput[]
   connectOrCreate?: Prisma.groupsCreateOrConnectWithoutOrganizationsInput | Prisma.groupsCreateOrConnectWithoutOrganizationsInput[]

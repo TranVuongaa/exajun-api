@@ -85,6 +85,10 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 
 export const Audit_eventsScalarFieldEnum = {
+  resource_type: 'resource_type',
+  resource_id: 'resource_id',
+  request_id: 'request_id',
+  safe_changes: 'safe_changes',
   id: 'id',
   org_id: 'org_id',
   robot_id: 'robot_id',
@@ -104,6 +108,7 @@ export const Certificate_operationsScalarFieldEnum = {
   robot_id: 'robot_id',
   kind: 'kind',
   status: 'status',
+  attempts: 'attempts',
   error_code: 'error_code',
   is_demo: 'is_demo',
   created_at: 'created_at'
@@ -301,14 +306,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -316,4 +313,12 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

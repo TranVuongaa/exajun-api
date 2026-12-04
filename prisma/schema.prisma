@@ -11,6 +11,10 @@ datasource db {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model audit_events {
+  resource_type String @default("robot")
+  resource_id String? @db.Uuid
+  request_id String @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  safe_changes Json @default("{}")
   id            String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   org_id        String        @db.Uuid
   robot_id      String?       @db.Uuid
@@ -34,6 +38,7 @@ model certificate_operations {
   robot_id   String   @db.Uuid
   kind       String
   status     String
+  attempts   Int      @default(0)
   error_code String?
   is_demo    Boolean  @default(true)
   created_at DateTime @default(now()) @db.Timestamptz(6)

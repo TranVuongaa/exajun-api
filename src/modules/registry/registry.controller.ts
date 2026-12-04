@@ -122,7 +122,7 @@ export class RegistryController {
   })
   @ApiResponse({ status: 200, type: D.MeDto })
   me(@Req() r: RegistryRequest) {
-    return r.actor;
+    return this.service.me(r.actor);
   }
 
   @Get('registry/summary')
@@ -377,7 +377,7 @@ export class RegistryController {
     description:
       'Requires operator or higher. Data is scoped to the current organization.',
   })
-  @ApiResponse({ status: 201, type: D.RobotDto })
+  @ApiResponse({ status: 201, type: D.RequestDto })
   @ApiHeader({
     name: 'Idempotency-Key',
     required: true,
@@ -385,13 +385,14 @@ export class RegistryController {
       'Unique 8..128 character key. Reuse only when retrying the same payload.',
     example: 'dev-example-001',
   })
-  resubmit(
+  async resubmit(
     @Req() r: RegistryRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() d: D.VersionDto,
     @Headers('idempotency-key') key?: string,
   ) {
-    return this.service.resubmit(r.actor, id, d.version, key);
+    return (await this.service.resubmit(r.actor, id, d.version, key))
+      .registrationRequest;
   }
 
   @Post('registration-requests/:id/approve')
@@ -401,7 +402,7 @@ export class RegistryController {
     description:
       'Requires administrator or higher. Data is scoped to the current organization.',
   })
-  @ApiResponse({ status: 200, type: D.RobotDto })
+  @ApiResponse({ status: 200, type: D.RequestDto })
   @ApiHeader({
     name: 'Idempotency-Key',
     required: true,
@@ -409,20 +410,22 @@ export class RegistryController {
       'Unique 8..128 character key. Reuse only when retrying the same payload.',
     example: 'dev-example-001',
   })
-  approve(
+  async approve(
     @Req() r: RegistryRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() d: D.VersionDto,
     @Headers('idempotency-key') key?: string,
   ) {
-    return this.service.decideRequest(
-      r.actor,
-      id,
-      d.version,
-      true,
-      undefined,
-      key,
-    );
+    return (
+      await this.service.decideRequest(
+        r.actor,
+        id,
+        d.version,
+        true,
+        undefined,
+        key,
+      )
+    ).registrationRequest;
   }
 
   @Post('registration-requests/:id/reject')
@@ -432,7 +435,7 @@ export class RegistryController {
     description:
       'Requires administrator or higher. Data is scoped to the current organization.',
   })
-  @ApiResponse({ status: 200, type: D.RobotDto })
+  @ApiResponse({ status: 200, type: D.RequestDto })
   @ApiHeader({
     name: 'Idempotency-Key',
     required: true,
@@ -440,20 +443,22 @@ export class RegistryController {
       'Unique 8..128 character key. Reuse only when retrying the same payload.',
     example: 'dev-example-001',
   })
-  reject(
+  async reject(
     @Req() r: RegistryRequest,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() d: D.ReasonDto,
     @Headers('idempotency-key') key?: string,
   ) {
-    return this.service.decideRequest(
-      r.actor,
-      id,
-      d.version,
-      false,
-      d.reason,
-      key,
-    );
+    return (
+      await this.service.decideRequest(
+        r.actor,
+        id,
+        d.version,
+        false,
+        d.reason,
+        key,
+      )
+    ).registrationRequest;
   }
 
   @Post('robots/:id/verify-identity')

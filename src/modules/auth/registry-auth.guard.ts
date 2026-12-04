@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import { createClerkClient, verifyToken } from '@clerk/backend';
 import type { Request } from 'express';
+import { isUUID } from 'class-validator';
 import { DatabaseService } from '../database/database.service.js';
 
 export type Role = 'viewer' | 'operator' | 'administrator';
@@ -63,10 +64,7 @@ export class RegistryAuthGuard implements CanActivate {
       );
     }
     const orgHeader = req.headers['x-organization-id'];
-    if (
-      orgHeader &&
-      (typeof orgHeader !== 'string' || !/^[0-9a-f-]{36}$/i.test(orgHeader))
-    )
+    if (orgHeader && (typeof orgHeader !== 'string' || !isUUID(orgHeader)))
       throw new ForbiddenException('Invalid organization.');
     const memberships = await this.db.query<{
       orgId: string;
@@ -82,7 +80,7 @@ export class RegistryAuthGuard implements CanActivate {
       throw new ForbiddenException(
         'Your account has no Registry membership. Ask an administrator to grant access.',
       );
-    if (!orgHeader && memberships.length > 1)
+    if (!orgHeader && memberships.length > 1 && req.path !== '/api/v1/me')
       throw new ForbiddenException(
         'Select an organization using X-Organization-Id.',
       );

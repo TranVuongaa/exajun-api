@@ -294,6 +294,69 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)(
         service.edit(admin, robot.id, { version: robot.version, name: 'No' }),
       ).rejects.toMatchObject({ status: 409 });
     });
+    it('bounds failed rotations, preserves the old certificate and records the failure', async () => {
+      let robot = await approved();
+      robot = await service.verify(admin, robot.id, {
+        version: robot.version,
+        evidenceReference: 'DEMO',
+      });
+      await service.certificate(
+        admin,
+        robot.id,
+        { version: robot.version, kind: 'issue' },
+        randomUUID(),
+      );
+      await service['tickDemo']();
+      robot = await service.robot(admin, robot.id);
+      const oldFingerprint = robot.certificate.fingerprint;
+      const op = await service.certificate(
+        admin,
+        robot.id,
+        { version: robot.version, kind: 'rotate' },
+        randomUUID(),
+      );
+      expect((await service.robot(admin, robot.id)).certificate.status).toBe(
+        'rotation_pending',
+      );
+      const transaction = db.transaction.bind(db);
+      const spy = vi.spyOn(db, 'transaction').mockImplementation((work) =>
+        transaction((tx) =>
+          work({
+            query: (sql, values) => {
+              if (sql.startsWith('INSERT INTO registry.robot_certificates'))
+                throw new Error('Synthetic failure');
+              return tx.query(sql, values);
+            },
+          }),
+        ),
+      );
+      try {
+        await service['tickDemo']();
+        expect((await service.operation(admin, op.id)).status).toBe('queued');
+        await service['tickDemo']();
+        await service['tickDemo']();
+      } finally {
+        spy.mockRestore();
+      }
+      expect(await service.operation(admin, op.id)).toMatchObject({
+        status: 'failed',
+        errorCode: 'DEMO_PROCESSING_FAILED',
+      });
+      await service['tickDemo']();
+      expect((await service.robot(admin, robot.id)).certificate).toMatchObject({
+        status: 'valid',
+        fingerprint: oldFingerprint,
+      });
+      expect(
+        (
+          await service.auditEvents(
+            admin,
+            Object.assign(new PageQuery(), { robotId: robot.id }),
+          )
+        ).items.some((e) => e.action === 'certificate.demo_failed'),
+      ).toBe(true);
+    });
+
     it('does not issue real credentials and cancels queued jobs on archive', async () => {
       let robot = await approved();
       expect(() =>

@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs';
+import { registryOpenApi } from './modules/registry/registry-openapi.js';
 import { loadEnvFile } from 'node:process';
 import { ValidationPipe } from '@nestjs/common';
 import { RegistryErrorFilter } from './modules/registry/registry-error.filter.js';
@@ -37,7 +38,7 @@ async function bootstrap() {
   SwaggerModule.setup(
     'docs',
     app,
-    () => SwaggerModule.createDocument(app, config),
+    () => registryOpenApi(SwaggerModule.createDocument(app, config)),
     {
       jsonDocumentUrl: 'docs-json',
     },

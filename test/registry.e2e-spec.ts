@@ -4,6 +4,7 @@ import { ValidationPipe, type INestApplication } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import request from 'supertest';
 // Exercise compiled decorators and metadata exactly as the production build does.
+import { registryOpenApi } from '../dist/modules/registry/registry-openapi.js';
 import { AppModule } from '../dist/app.module.js';
 import { DatabaseService } from '../dist/modules/database/database.service.js';
 import { RegistryErrorFilter } from '../dist/modules/registry/registry-error.filter.js';
@@ -81,7 +82,7 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)(
       SwaggerModule.setup(
         'docs',
         app,
-        SwaggerModule.createDocument(app, config),
+        registryOpenApi(SwaggerModule.createDocument(app, config)),
         { jsonDocumentUrl: 'docs-json' },
       );
       await app.init();
@@ -90,7 +91,8 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)(
       await app?.close();
       vi.unstubAllEnvs();
     });
-    const api = () => request(app.getHttpServer());
+    const api = () =>
+      request.agent(app.getHttpServer()).set('X-Organization-Id', orgId);
     it('rejects missing/invalid sessions, unassigned users and foreign organizations', async () => {
       await api().get('/api/v1/robots').expect(401);
       await api()
@@ -185,6 +187,43 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)(
         .expect('Content-Type', /text\/csv/)
         .expect('Content-Disposition', /attachment/);
     });
+    it('publishes memberships, permissions and request review response contracts', async () => {
+      const me = await api()
+        .get('/api/v1/me')
+        .auth('admin', { type: 'bearer' })
+        .expect(200);
+      expect(me.body.activeMembership).toMatchObject({
+        orgId,
+        role: 'administrator',
+      });
+      expect(me.body.permissions).toContain('manageCertificates');
+      const requests = await api()
+        .get('/api/v1/registration-requests')
+        .auth('admin', { type: 'bearer' })
+        .expect(200);
+      const pending = requests.body.items.find(
+        (item: { robotId: string }) => item.robotId === robotId,
+      );
+      const review = await api()
+        .post(`/api/v1/registration-requests/${pending.id}/approve`)
+        .auth('admin', { type: 'bearer' })
+        .set('Idempotency-Key', randomUUID())
+        .send({ version: pending.version })
+        .expect(200);
+      expect(review.body).toMatchObject({
+        id: pending.id,
+        robotId,
+        status: 'approved',
+        decidedBy: 'user_http_admin',
+      });
+      const detail = await api()
+        .get(`/api/v1/robots/${robotId}`)
+        .auth('admin', { type: 'bearer' })
+        .expect(200);
+      expect(detail.body.registrationRequest.status).toBe('approved');
+      expect(detail.body.verifiedAt).toBeNull();
+    });
+
     it('uses multipart CSV limits and rejects invalid notification bodies', async () => {
       await api()
         .post('/api/v1/robot-imports/preview')

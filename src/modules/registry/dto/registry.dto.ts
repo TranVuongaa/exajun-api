@@ -40,6 +40,9 @@ export class PageQuery {
   @IsOptional()
   @IsString()
   @MaxLength(100)
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.trim() : value,
+  )
   q?: string;
 }
 export class RobotQuery extends PageQuery {
@@ -103,7 +106,13 @@ export class RequestQuery extends PageQuery {
   status?: string;
 }
 export class SearchQuery {
-  @ApiProperty({ maxLength: 100 }) @IsString() @Length(1, 100) q: string;
+  @ApiProperty({ maxLength: 100 })
+  @IsString()
+  @Length(1, 100)
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.trim() : value,
+  )
+  q: string;
   @ApiPropertyOptional({ default: 20, maximum: 20 })
   @Type(() => Number)
   @IsInt()
@@ -197,7 +206,11 @@ export class EditGroupDto extends PartialType(GroupDto, {
   @ApiProperty({ minimum: 1 }) @IsInt() @Min(1) version: number;
 }
 export class AssignGroupsDto extends VersionDto {
-  @ApiProperty({ type: [String], maxItems: 100 })
+  @ApiProperty({
+    type: [String],
+    maxItems: 100,
+    example: ['50000000-0000-4000-8000-000000000001'],
+  })
   @IsArray()
   @ArrayMaxSize(100)
   @ArrayUnique()
@@ -235,10 +248,15 @@ export class CatalogDto {
   @ApiProperty({ format: 'uuid' }) id: string;
   @ApiProperty() name: string;
 }
+export class CapabilityDto {
+  @ApiProperty({ example: 'joint_motion' }) code: string;
+  @ApiProperty({ example: 'Six axes (6-DOF)' }) label: string;
+  @ApiPropertyOptional({ minimum: 1, example: 6 }) axes?: number;
+}
 export class ModelDto extends CatalogDto {
   @ApiProperty({ example: 'Industrial Arm' }) type: string;
-  @ApiProperty({ type: [String], example: ['Six axes (6-DOF)'] })
-  capabilities: string[];
+  @ApiProperty({ type: [CapabilityDto] })
+  capabilities: CapabilityDto[];
 }
 export class GroupResponseDto extends CatalogDto {
   @ApiProperty({ nullable: true, type: String }) description: string | null;
@@ -246,7 +264,22 @@ export class GroupResponseDto extends CatalogDto {
   @ApiProperty() memberCount: number;
 }
 export class CertificateDto {
-  @ApiProperty({ enum: ['valid', 'expired', 'revoked', 'missing'] })
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'Synthetic DEMO serial; real serial requires a configured CA.',
+  })
+  serial: string | null;
+  @ApiProperty({ type: String, nullable: true }) issuerReference: string | null;
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'Always null for synthetic demo certificates.',
+  })
+  publicCertificate: string | null;
+  @ApiProperty({
+    enum: ['valid', 'expired', 'revoked', 'missing', 'rotation_pending'],
+  })
   status: string;
   @ApiProperty({ nullable: true, type: String }) fingerprint: string | null;
   @ApiProperty({ nullable: true, type: String, format: 'date-time' }) issuedAt:
@@ -268,7 +301,26 @@ export class OnboardingDto {
   @ApiProperty({ nullable: true, type: String, format: 'date-time' })
   assignedAt: string | null;
 }
+export class RequestDto {
+  @ApiProperty({ format: 'uuid' }) id: string;
+  @ApiProperty({ format: 'uuid' }) robotId: string;
+  @ApiProperty() robotName: string;
+  @ApiProperty() displayId: string;
+  @ApiProperty({ enum: ['pending', 'approved', 'rejected'] }) status: string;
+  @ApiProperty() requestedBy: string;
+  @ApiProperty({ format: 'date-time' }) requestedAt: string;
+  @ApiProperty({ nullable: true, type: String }) reason: string | null;
+  @ApiProperty({ nullable: true, type: String }) decidedBy: string | null;
+  @ApiProperty({ nullable: true, type: String, format: 'date-time' })
+  decidedAt: string | null;
+  @ApiProperty() version: number;
+}
 export class RobotDto extends CatalogDto {
+  @ApiProperty({ type: RequestDto, nullable: true })
+  registrationRequest: RequestDto | null;
+  @ApiProperty({ type: String, nullable: true, format: 'date-time' })
+  verifiedAt: string | null;
+  @ApiProperty({ type: String, nullable: true }) verifiedBy: string | null;
   @ApiProperty({ example: 'R-001' }) displayId: string;
   @ApiProperty() serial: string;
   @ApiProperty() type: string;
@@ -279,7 +331,7 @@ export class RobotDto extends CatalogDto {
   @ApiProperty({ enum: ['online', 'offline', 'unknown'] }) connectivity: string;
   @ApiProperty({ nullable: true, type: String, format: 'date-time' })
   lastSeenAt: string | null;
-  @ApiProperty({ type: [String] }) capabilities: string[];
+  @ApiProperty({ type: [CapabilityDto] }) capabilities: CapabilityDto[];
   @ApiProperty({ type: [String] }) tags: string[];
   @ApiProperty({ type: [CatalogDto] }) groups: CatalogDto[];
   @ApiProperty({ nullable: true, type: String }) imageUrl: string | null;
@@ -301,7 +353,21 @@ export class SummaryDto {
   @ApiProperty({ format: 'date-time' }) asOf: string;
   @ApiProperty() demo: boolean;
 }
+export class MembershipDto {
+  @ApiProperty({ format: 'uuid' }) orgId: string;
+  @ApiProperty() name: string;
+  @ApiProperty({ enum: ['viewer', 'operator', 'administrator'] }) role: string;
+  @ApiProperty() demo: boolean;
+}
 export class MeDto {
+  @ApiProperty({ type: [MembershipDto] }) orgs: MembershipDto[];
+  @ApiProperty({ type: MembershipDto }) activeMembership: MembershipDto;
+  @ApiProperty({
+    type: [String],
+    description:
+      'Allowed actions: read, export, register, edit, import, manageGroups, reviewRequests, verifyIdentity, manageCertificates, archive.',
+  })
+  permissions: string[];
   @ApiProperty({ example: 'user_demo', description: 'Clerk user ID.' })
   userId: string;
   @ApiProperty({ format: 'uuid' }) orgId: string;
@@ -310,18 +376,13 @@ export class MeDto {
   @ApiProperty() name: string;
   @ApiProperty() demo: boolean;
 }
-export class RequestDto {
-  @ApiProperty({ format: 'uuid' }) id: string;
-  @ApiProperty({ format: 'uuid' }) robotId: string;
-  @ApiProperty() robotName: string;
-  @ApiProperty() displayId: string;
-  @ApiProperty({ enum: ['pending', 'approved', 'rejected'] }) status: string;
-  @ApiProperty() requestedBy: string;
-  @ApiProperty({ format: 'date-time' }) requestedAt: string;
-  @ApiProperty({ nullable: true, type: String }) reason: string | null;
-  @ApiProperty() version: number;
-}
 export class AuditDto {
+  @ApiProperty() resourceType: string;
+  @ApiProperty({ type: String, nullable: true, format: 'uuid' }) resourceId:
+    string | null;
+  @ApiProperty({ format: 'uuid' }) requestId: string;
+  @ApiProperty({ type: 'object', additionalProperties: { type: 'string' } })
+  safeChanges: Record<string, string>;
   @ApiProperty({ format: 'uuid' }) id: string;
   @ApiProperty({ nullable: true, type: String }) robotId: string | null;
   @ApiProperty() actorId: string;
@@ -334,6 +395,10 @@ export class NotificationDto extends OmitType(AuditDto, [
   'actorId',
   'action',
   'occurredAt',
+  'resourceType',
+  'resourceId',
+  'requestId',
+  'safeChanges',
 ] as const) {
   @ApiProperty({ format: 'date-time' }) createdAt: string;
   @ApiProperty({ nullable: true, type: String, format: 'date-time' }) readAt:

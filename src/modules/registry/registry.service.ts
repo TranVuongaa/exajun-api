@@ -155,10 +155,21 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
     robotId: string | null,
     action: string,
     message: string,
+    resourceId: string | null = robotId,
   ) {
     await c.query(
-      'INSERT INTO registry.audit_events(org_id,robot_id,actor_id,action,message,is_demo) VALUES($1,$2,$3,$4,$5,$6)',
-      [a.orgId, robotId, a.userId, action, message, a.demo],
+      'INSERT INTO registry.audit_events(org_id,robot_id,actor_id,action,message,is_demo,resource_type,resource_id,safe_changes) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb)',
+      [
+        a.orgId,
+        robotId,
+        a.userId,
+        action,
+        message,
+        a.demo,
+        action.startsWith('group.') ? 'group' : 'robot',
+        resourceId,
+        JSON.stringify({ summary: message }),
+      ],
     );
   }
   private async version(
@@ -179,6 +190,33 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
       `UPDATE registry.robots r SET lifecycle='active' WHERE r.org_id=$1 AND r.id=$2 AND r.lifecycle='pending' AND verified_at IS NOT NULL AND site_id IS NOT NULL AND EXISTS(SELECT 1 FROM registry.registration_requests q WHERE q.org_id=r.org_id AND q.robot_id=r.id AND q.status='approved') AND EXISTS(SELECT 1 FROM registry.robot_certificates c WHERE c.org_id=r.org_id AND c.robot_id=r.id AND c.revoked_at IS NULL AND c.expires_at>now())`,
       [orgId, id],
     );
+  }
+  async me(a: Actor) {
+    const orgs = await this.db.query<{
+      orgId: string;
+      name: string;
+      role: Role;
+      demo: boolean;
+    }>(
+      'SELECT o.id AS "orgId",o.name,m.role,o.is_demo AS demo FROM registry.memberships m JOIN registry.organizations o ON o.id=m.org_id WHERE m.user_id=$1 ORDER BY o.name,o.id',
+      [a.userId],
+    );
+    const permissions = ['read', 'export'];
+    if (ranks[a.role] >= ranks.operator)
+      permissions.push('register', 'edit', 'import', 'manageGroups');
+    if (a.role === 'administrator')
+      permissions.push(
+        'reviewRequests',
+        'verifyIdentity',
+        'manageCertificates',
+        'archive',
+      );
+    return {
+      ...a,
+      orgs,
+      activeMembership: orgs.find((org) => org.orgId === a.orgId)!,
+      permissions,
+    };
   }
   list(a: Actor, q: RobotQuery) {
     return this.repo.list(a.orgId, q);
@@ -424,6 +462,7 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
           null,
           'group.created',
           `Created group ${g.name}`,
+          g.id,
         );
         return g;
       },
@@ -463,6 +502,7 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
           null,
           'group.edited',
           `Updated group ${updated.name}`,
+          id,
         );
         return updated;
       },
@@ -506,6 +546,7 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
           null,
           'group.deleted',
           `Deleted group ${g.name}`,
+          id,
         );
         return { deleted: true };
       },
@@ -565,7 +606,7 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
       args,
     );
     const items = await this.db.query<RequestDto>(
-      `SELECT q.id,q.robot_id AS "robotId",r.name AS "robotName",r.display_id AS "displayId",q.status,q.requested_by AS "requestedBy",q.requested_at AS "requestedAt",q.reason,q.version FROM registry.registration_requests q JOIN registry.robots r ON r.id=q.robot_id AND r.org_id=q.org_id WHERE ${where} ORDER BY requested_at DESC,q.id DESC LIMIT $3 OFFSET $4`,
+      `SELECT q.id,q.robot_id AS "robotId",r.name AS "robotName",r.display_id AS "displayId",q.status,q.requested_by AS "requestedBy",q.requested_at AS "requestedAt",q.reason,q.version,q.decided_by AS "decidedBy",q.decided_at AS "decidedAt" FROM registry.registration_requests q JOIN registry.robots r ON r.id=q.robot_id AND r.org_id=q.org_id WHERE ${where} ORDER BY requested_at DESC,q.id DESC LIMIT $3 OFFSET $4`,
       [...args, q.pageSize, (q.page - 1) * q.pageSize],
     );
     return { items, total: Number(count), page: q.page, pageSize: q.pageSize };
@@ -674,6 +715,7 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
     );
   }
   verify(a: Actor, id: string, d: VerifyDto) {
+    this.allow(a, 'administrator');
     this.demo(a);
     return this.mutation(
       a,
@@ -713,6 +755,7 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
     );
   }
   certificate(a: Actor, id: string, d: CertificateRequestDto, key?: string) {
+    this.allow(a, 'administrator');
     this.demo(a);
     return this.mutation(
       a,
@@ -793,59 +836,90 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
       }>(
         "SELECT c.id,c.org_id,c.robot_id,c.kind FROM registry.certificate_operations c JOIN registry.organizations o ON o.id=c.org_id WHERE o.is_demo AND c.is_demo AND c.status='queued' ORDER BY c.created_at LIMIT 10",
       );
-      for (const job of jobs)
-        await this.db.transaction(async (c) => {
-          await c.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
-            job.org_id,
-          ]);
-          const running = await c.query(
-            "UPDATE registry.certificate_operations SET status='processing' WHERE id=$1 AND status='queued' RETURNING id",
-            [job.id],
-          );
-          if (!running.rowCount) return;
-          const r = await this.repo.robot(job.org_id, job.robot_id, c);
-          if (r.lifecycle === 'retired') {
-            await c.query(
-              "UPDATE registry.certificate_operations SET status='failed',error_code='ROBOT_ARCHIVED' WHERE id=$1",
+      for (const job of jobs) {
+        try {
+          await this.db.transaction(async (c) => {
+            await c.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
+              job.org_id,
+            ]);
+            const running = await c.query(
+              "UPDATE registry.certificate_operations SET status='processing' WHERE id=$1 AND status='queued' RETURNING id",
               [job.id],
             );
-            return;
-          }
-          await c.query(
-            'UPDATE registry.robot_certificates SET revoked_at=now() WHERE org_id=$1 AND robot_id=$2 AND revoked_at IS NULL',
-            [job.org_id, job.robot_id],
-          );
-          await c.query(
-            "INSERT INTO registry.robot_certificates(org_id,robot_id,fingerprint,expires_at,is_demo) VALUES($1,$2,$3,now()+interval '365 days',true)",
-            [
+            if (!running.rowCount) return;
+            const r = await this.repo.robot(job.org_id, job.robot_id, c);
+            if (r.lifecycle === 'retired') {
+              await c.query(
+                "UPDATE registry.certificate_operations SET status='failed',error_code='ROBOT_ARCHIVED' WHERE id=$1",
+                [job.id],
+              );
+              return;
+            }
+            const real = await c.query(
+              'SELECT id FROM registry.robot_certificates WHERE org_id=$1 AND robot_id=$2 AND is_demo=false AND revoked_at IS NULL',
+              [job.org_id, job.robot_id],
+            );
+            if (real.rowCount)
+              throw new Error('Real certificate provider unavailable.');
+            await c.query(
+              'UPDATE registry.robot_certificates SET revoked_at=now() WHERE org_id=$1 AND robot_id=$2 AND revoked_at IS NULL',
+              [job.org_id, job.robot_id],
+            );
+            await c.query(
+              "INSERT INTO registry.robot_certificates(org_id,robot_id,fingerprint,expires_at,is_demo) VALUES($1,$2,$3,now()+interval '365 days',true)",
+              [
+                job.org_id,
+                job.robot_id,
+                createHash('sha256')
+                  .update(`DEMO-${job.id}`)
+                  .digest('hex')
+                  .toUpperCase(),
+              ],
+            );
+            await c.query(
+              "UPDATE registry.certificate_operations SET status='succeeded',attempts=attempts+1,error_code=NULL WHERE id=$1",
+              [job.id],
+            );
+            await c.query(
+              'UPDATE registry.robots SET version=version+1,updated_at=now() WHERE org_id=$1 AND id=$2',
+              [job.org_id, job.robot_id],
+            );
+            await this.activate(c, job.org_id, job.robot_id);
+            await c.query(
+              "INSERT INTO registry.audit_events(org_id,robot_id,actor_id,action,message,is_demo) VALUES($1,$2,'demo-worker','certificate.demo_completed',$3,true)",
+              [
+                job.org_id,
+                job.robot_id,
+                `DEMO certificate ${job.kind} completed. This is synthetic and does not secure a real device.`,
+              ],
+            );
+          });
+        } catch {
+          // The failed transaction preserved the existing certificate and queued job.
+          // Record attempts separately so a permanently failing job cannot retry forever.
+          await this.db.transaction(async (c) => {
+            await c.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
               job.org_id,
-              job.robot_id,
-              createHash('sha256')
-                .update(`DEMO-${job.id}`)
-                .digest('hex')
-                .toUpperCase(),
-            ],
-          );
-          await c.query(
-            "UPDATE registry.certificate_operations SET status='succeeded' WHERE id=$1",
-            [job.id],
-          );
-          await c.query(
-            'UPDATE registry.robots SET version=version+1,updated_at=now() WHERE org_id=$1 AND id=$2',
-            [job.org_id, job.robot_id],
-          );
-          await this.activate(c, job.org_id, job.robot_id);
-          await c.query(
-            "INSERT INTO registry.audit_events(org_id,robot_id,actor_id,action,message,is_demo) VALUES($1,$2,'demo-worker','certificate.demo_completed',$3,true)",
-            [
-              job.org_id,
-              job.robot_id,
-              `DEMO certificate ${job.kind} completed. This is synthetic and does not secure a real device.`,
-            ],
-          );
-        });
+            ]);
+            const failed = await c.query<{ status: string }>(
+              "UPDATE registry.certificate_operations SET attempts=attempts+1,status=CASE WHEN attempts+1>=3 THEN 'failed' ELSE 'queued' END,error_code='DEMO_PROCESSING_FAILED' WHERE id=$1 AND status='queued' RETURNING status",
+              [job.id],
+            );
+            if (failed.rows[0]?.status === 'failed') {
+              await c.query(
+                "INSERT INTO registry.audit_events(org_id,robot_id,actor_id,action,message,is_demo) VALUES($1,$2,'demo-worker','certificate.demo_failed','DEMO certificate operation failed after three attempts. Existing credentials were preserved.',true)",
+                [job.org_id, job.robot_id],
+              );
+              await c.query(
+                "INSERT INTO registry.notifications(org_id,user_id,robot_id,message) SELECT org_id,user_id,$2,'DEMO certificate operation failed and requires attention.' FROM registry.memberships WHERE org_id=$1 AND role='administrator'",
+                [job.org_id, job.robot_id],
+              );
+            }
+          });
+        }
+      }
     } catch {
-      /* Database downtime leaves durable queued jobs available for the next bounded poll. */
+      /* Database downtime leaves durable queued jobs available after recovery. */
     } finally {
       this.workerBusy = false;
     }
@@ -871,7 +945,7 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
       args,
     );
     const items = await this.db.query<AuditDto>(
-      `SELECT id,robot_id AS "robotId",actor_id AS "actorId",action,message,occurred_at AS "occurredAt",is_demo AS demo FROM registry.audit_events WHERE ${where} ORDER BY occurred_at DESC,id DESC LIMIT $7 OFFSET $8`,
+      `SELECT id,resource_type AS "resourceType",COALESCE(resource_id,robot_id) AS "resourceId",request_id AS "requestId",safe_changes AS "safeChanges",robot_id AS "robotId",actor_id AS "actorId",action,message,occurred_at AS "occurredAt",is_demo AS demo FROM registry.audit_events WHERE ${where} ORDER BY occurred_at DESC,id DESC LIMIT $7 OFFSET $8`,
       [...args, q.pageSize, (q.page - 1) * q.pageSize],
     );
     return { items, total: Number(count), page: q.page, pageSize: q.pageSize };

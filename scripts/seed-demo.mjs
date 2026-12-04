@@ -63,7 +63,7 @@ try {
         [uuid('3', 1), org],
       );
       await c.query(
-        "INSERT INTO registry.robot_models(id,org_id,name,type,capabilities) VALUES($1,$2,'AX6','Industrial Arm','[\"Six axes (6-DOF)\"]') ON CONFLICT DO NOTHING",
+        "INSERT INTO registry.robot_models(id,org_id,name,type,capabilities) VALUES($1,$2,'AX6','Industrial Arm','[{\"code\":\"joint_motion\",\"label\":\"Six axes (6-DOF)\",\"axes\":6}]') ON CONFLICT DO NOTHING",
         [uuid('2', 1), org],
       );
       for (let n = 1; n <= 6; n++)
