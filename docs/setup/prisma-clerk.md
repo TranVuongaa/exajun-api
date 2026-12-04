@@ -10,7 +10,7 @@ The API uses Prisma ORM 7 with the PostgreSQL driver adapter and Prisma Postgres
 4. Run `npm ci` and `npm run dev` in the web repository. Open `/sign-up` to create your Clerk account.
 5. For demo data, set `DEMO_USER_ID=user_...` in the API environment to the intended administrator's Clerk ID. Run `npm run db:seed`. This validates the Clerk account and grants it administrator membership in the demo organization. It inserts 24 synthetic robots without overwriting existing records. Set `REGISTRY_DEMO=true` to enable synthetic certificate operations.
 
-The dashboard currently remains the existing demo UI. This migration does not implement the separate Robot Registry frontend feature.
+The existing dashboard remains at `/`. The integrated Robot Registry is available at `/robots`, with real Clerk sessions and API data. The Robots navigation links to this route.
 
 ## API contract
 
@@ -18,7 +18,7 @@ Swagger: `http://localhost:3001/docs`. OpenAPI: `http://localhost:3001/docs-json
 
 All business endpoints under `/api/v1` require `Authorization: Bearer <Clerk session token>`. Obtain the ordinary session token with Clerk `getToken()`, without a custom JWT template. For multiple Registry memberships, send the Registry organization's UUID in `X-Organization-Id`. This is a database UUID, not a Clerk Organization ID. The backend checks membership before using it.
 
-Missing or invalid sessions return 401. Accounts without membership return 403. Missing configuration returns 503. An unauthenticated browser is redirected from `/` to `/sign-in`.
+Missing or invalid sessions return 401. Accounts without membership return 403. Missing configuration returns 503. An unauthenticated browser is redirected from `/` or `/robots` to `/sign-in`.
 
 ## Database maintenance
 
@@ -40,6 +40,6 @@ The Cloud deploy setup uses Prisma 8 and Composer in `prisma.config.ts`, `module
 
 `npm ci` and `npm run build` generate the ORM 7 client. `npm run test:e2e` rebuilds first, because its Registry contract tests exercise compiled Nest decorator metadata. Both the unit/integration and HTTP suites require `TEST_DATABASE_URL` for PostgreSQL coverage. Without it, database cases are skipped. Use a disposable migrated test database: fixtures preserve append-only audit records and must never be pointed at production.
 
-The HTTP suite substitutes only Clerk verification/profile lookup. It still runs the real guard, database membership checks, services, DTO validation and error filter. Passing it does not prove a real Clerk browser sign-in. Register the intended demo administrator through the web `/sign-up` route before running the seed command.
+The HTTP suite substitutes only Clerk verification/profile lookup. It still runs the real guard, database membership checks, services, DTO validation and error filter. Passing the HTTP suite alone does not prove a real Clerk browser sign-in. Real development sign-in and the Registry flows are separately exercised by `exajun-web/scripts/verify-registry.mjs`. A temporary administrator was created and seeded with user authorization; its credentials are stored only in the ignored `.tmp/demo-account.json`, not in documentation. For another administrator, register a Clerk account through `/sign-up` and configure its Clerk user ID before seeding.
 
 References: [Prisma Composer configuration](https://www.prisma.io/docs/composer/getting-started), [ORM 7 generation and custom config](https://www.prisma.io/docs/cli/v7/generate).

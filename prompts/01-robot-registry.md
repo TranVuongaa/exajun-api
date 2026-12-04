@@ -1,6 +1,6 @@
 # 01 · Robot Registry API
 
-Status: in-progress
+Status: done
 
 **Request (translated):** 1. Install Swagger. 2. Prepare an implementation plan for every feature in 01-robot-registry.png.
 
@@ -155,13 +155,13 @@ Onboarding displays the three steps in the image: identity verified, certificate
 
 ## Steps
 
-- [ ] 1. Confirm permissions, organizations, lifecycle, and the credentials provider; set up local Supabase, migrations/seeds, and guards. Check: invalid tokens, incorrect roles, and access across organizations are rejected. AC-1, AC-9.
-- [ ] 2. Build catalogs, inventory, summary, detail, search, and pagination; commit DTOs/OpenAPI/examples together. Check: populated/empty results, filters, sorting, and unknown connectivity. AC-2, AC-3.
-- [ ] 3. Build register/edit/groups/request approve/reject/resubmit and transactional audit. Check: duplicate serials, stale versions, double submission, rollback, and web form integration. AC-4, AC-5.
-- [ ] 4. Build identity verification, the credential adapter/worker, onboarding, and archive after dependencies are confirmed. Check: CA timeout/retry/revocation/expiry without false success. AC-6.
-- [ ] 5. Build CSV preview/commit/export. Check: Unicode, quoted commas, duplicates, formula injection, limits, and transactions covering the entire file. AC-7.
-- [ ] 6. Build audit filters/history/notifications and complete the frontend contract. Check: authorization, four recent events, and real unread counts. AC-8.
-- [ ] 7. Integrate with the web app, review every control in the image, and hand off environment-specific Swagger/OpenAPI URLs and local trial data. AC-1 through AC-9.
+- [x] 1. Confirm permissions, organizations, lifecycle, and the synthetic DEMO credentials provider (approved override); set up Prisma Postgres, migrations/seeds, and guards (approved Plan 02 override). Check: invalid tokens, incorrect roles, and access across organizations are rejected. AC-1, AC-9.
+- [x] 2. Build catalogs, inventory, summary, detail, search, and pagination; commit DTOs/OpenAPI/examples together. Check: populated/empty results, filters, sorting, and unknown connectivity. AC-2, AC-3.
+- [x] 3. Build register/edit/groups/request approve/reject/resubmit and transactional audit. Check: duplicate serials, stale versions, double submission, rollback, and web form integration. AC-4, AC-5.
+- [x] 4. Build identity verification, the credential adapter/worker, onboarding, and archive after dependencies are confirmed. Check: CA timeout/retry/revocation/expiry without false success. AC-6.
+- [x] 5. Build CSV preview/commit/export. Check: Unicode, quoted commas, duplicates, formula injection, limits, and transactions covering the entire file. AC-7.
+- [x] 6. Build audit filters/history/notifications and complete the frontend contract. Check: authorization, four recent events, and real unread counts. AC-8.
+- [x] 7. Integrate with the web app, review every control in the image, and hand off environment-specific Swagger/OpenAPI URLs and local trial data. AC-1 through AC-9.
 
 ## Files
 
@@ -191,29 +191,16 @@ The seven proposals in Decisions require review, especially tenant/role rules, s
 
 ## Result
 
-Updated 2026-12-03. Status remains in progress. The earlier preflight description was stale: the repository now contains Registry controllers, services, DTOs, authorization, a Prisma schema and migration, and a persisted demo seed. Plan 02 supersedes Supabase with Prisma Postgres and Clerk. Synthetic identity/certificate operations remain restricted to explicitly enabled demo organizations.
+Updated 2026-12-04. Implementation is complete for the approved Prisma Postgres, Clerk and synthetic DEMO scope. Plan 02 supersedes the earlier Supabase design. The API and `/robots` web route use persisted data and real Clerk development sessions.
 
-Completed implementation and verification work:
+Delivered: organization and role guards; membership and permission discovery through `/me`; structured capabilities; inventory, summary, search and catalogs; registration review and resubmission; versioned edits and group membership; synthetic identity/certificate operations; archive; atomic CSV preview/commit and scoped export; immutable audit history and recipient-scoped notifications. OpenAPI documents 27 paths with schema-derived development examples. Request review responses and generated web types match the implemented contract.
 
-- Fixed group edits to return memberCount as documented.
-- Added CSV preview validation of organization-scoped model, owner and site references, row/column errors, duplicate header rejection and the correct 413 response for oversized input.
-- Resubmitted requests notify administrators. Expired import payloads are removed on startup and each 60-second maintenance poll; expiry checks prevent commits after 24 hours. Physical deletion can lag expiry by one poll, or database downtime.
-- Changing a pending robot's serial/model invalidates prior verification, revokes synthetic credentials and cancels outstanding certificate operations. Real credential revocation still fails closed without a provider.
-- Corrected the OpenAPI account ID from UUID to Clerk user ID and regenerated frontend types from the running API.
-- Added rotation_pending certificate status and a persisted three-attempt limit for failed demo certificate jobs. Failure rolls back certificate changes, preserves the old certificate, and writes an audit event and administrator notification. The additive attempts migration was applied to both the disposable test database and the configured Prisma Postgres cloud database; the column/default/nullability were verified through information_schema.
-- Added PostgreSQL behavioral tests for organization isolation, serial/version/idempotency races, audit rollback, groups, rejection/resubmission, demo onboarding/rotation/archive, CSV atomicity, formula escaping and immutable audit history.
-- Added HTTP tests using the compiled Nest application and a test-only Clerk verifier. They cover authentication errors, permissions, request validation, actual status/body/content types, multipart size limits and OpenAPI security/schema assertions. HTTP test requests explicitly select their fixture organization so repeated runs remain isolated.
-- Reconciled the later Prisma Cloud deploy setup with Registry dependencies. The deployment CLI remains Prisma 8 in prisma.config.ts. The existing Registry ORM 7 uses prisma.registry.config.ts and explicit db:* commands through the pinned prisma-orm CLI alias. This avoids an unapproved database/runtime migration. The Effect 3 dependency of ORM 7 is isolated from the deploy tool's Effect 4 override.
+The certificate worker persists a three-attempt limit, preserves previous credentials when a transaction fails, and records terminal errors in audit and notifications. Identity edits invalidate prior verification and queued DEMO credentials. Live device operations fail closed without a provider. Expired import payload cleanup runs on startup and every 60 seconds; commits are rejected immediately after expiry, while physical cleanup may lag one poll or database downtime.
 
-Remaining before this entire plan can be marked done:
+Verification completed on Node 24: lint, TypeScript and backend build; 29 unit/integration tests and 7 HTTP/E2E tests against a disposable migrated PostgreSQL database, with no database tests skipped. Coverage includes tenant isolation, permission denial, concurrent serial/version/idempotency conflicts, audit rollback, CSV atomicity and formula escaping, credential expiry, bounded worker failure, and archive. HTTP tests use a test-only Clerk verifier; real browser login is verified separately.
 
-- On 2026-12-04 the user authorized a temporary account. Created exajun-demo+clerk_test_20261204@example.com in the Clerk development instance and configured DEMO_USER_ID locally. Credentials are stored only in the ignored .tmp/demo-account.json file. Demo seed succeeded with 24 robots and administrator membership after retrying an initial connection timeout. Real browser authentication remains unverified.
-- The separate frontend plan 02 still needs its Registry route, controls and real API integration. Existing dashboard demo data is not evidence of Registry integration.
-- Complete contract reconciliation against the original proposal: /me organization/permission lists, structured capabilities, request action response shapes, and full runnable success/error examples. The generated OpenAPI document is the current implemented contract; the proposal table must not be treated as an already shipped contract.
-- Real CA/device identity proof, certificate delivery/activation and heartbeat ingestion are outside the approved synthetic demo override and are not implemented.
+The browser test uses the authorized temporary Clerk development administrator and the real API. It passed registration, rejection, resubmission, approval, DEMO verification, certificate issuance, site activation, group assignment, rotation, archive and revocation. It also passed group CRUD, filtered CSV export, invalid preview rejection, Unicode/quoted-comma CSV commit, stale snapshots and reconnection, notifications and sign out. Verification scripts and frontend screenshots are described in the web README.
 
-Verification on Node 24.23.0: clean npm ci and client generation passed; lint, TypeScript, schema validation and backend build passed; 29 unit/integration tests and 6 HTTP/E2E tests passed against a disposable PostgreSQL database. No database tests were skipped in these runs. The HTTP suite uses test-only Clerk verification, not a real browser session.
+Local handoff: Swagger `http://localhost:3001/docs`, OpenAPI `http://localhost:3001/docs-json`, Registry `http://localhost:3000/robots`. Credentials are kept only in the ignored `.tmp/demo-account.json`. The original seed has 24 robots; verification creates additional clearly named DEMO records and preserves their audit history, so totals are dynamic. No remote application deployment was performed.
 
-Swagger UI at http://localhost:3101/docs and raw OpenAPI at http://localhost:3101/docs-json returned 200 during verification. The document exposes 27 paths and matches the checked authentication and CSV schemas. These are temporary local verification URLs; normal setup uses PORT=3001. Frontend check and production build passed after regenerating the types. Temporary verification servers were stopped. No remote application deployment was performed.
-
-No complete Steps checkbox was ticked because each combines implementation with remaining contract, integration or account requirements. The plan and index now explicitly record in-progress instead of claiming preflight only.
+Real CA integration, physical identity proof, credential delivery/activation and heartbeat ingestion remain outside the explicitly approved synthetic DEMO scope. Completing this plan does not claim those production integrations exist.
