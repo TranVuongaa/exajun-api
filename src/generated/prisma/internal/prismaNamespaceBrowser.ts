@@ -65,7 +65,10 @@ export const ModelName = {
   robot_groups: 'robot_groups',
   robot_models: 'robot_models',
   robots: 'robots',
-  sites: 'sites'
+  sites: 'sites',
+  users: 'users',
+  sessions: 'sessions',
+  login_attempts: 'login_attempts'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -281,6 +284,38 @@ export const SitesScalarFieldEnum = {
 } as const
 
 export type SitesScalarFieldEnum = (typeof SitesScalarFieldEnum)[keyof typeof SitesScalarFieldEnum]
+
+
+export const UsersScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  name: 'name',
+  password_hash: 'password_hash',
+  disabled: 'disabled',
+  created_at: 'created_at'
+} as const
+
+export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
+
+
+export const SessionsScalarFieldEnum = {
+  token_hash: 'token_hash',
+  user_id: 'user_id',
+  password_hash_at_issue: 'password_hash_at_issue',
+  expires_at: 'expires_at',
+  created_at: 'created_at'
+} as const
+
+export type SessionsScalarFieldEnum = (typeof SessionsScalarFieldEnum)[keyof typeof SessionsScalarFieldEnum]
+
+
+export const Login_attemptsScalarFieldEnum = {
+  email_hash: 'email_hash',
+  attempts: 'attempts',
+  reset_at: 'reset_at'
+} as const
+
+export type Login_attemptsScalarFieldEnum = (typeof Login_attemptsScalarFieldEnum)[keyof typeof Login_attemptsScalarFieldEnum]
 
 
 export const SortOrder = {

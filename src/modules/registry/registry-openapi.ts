@@ -67,7 +67,7 @@ export function registryOpenApi(document: OpenAPIObject): OpenAPIObject {
       if (!operation) continue;
       operation.description =
         (operation.description ?? '') +
-        ' Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.';
+        ' Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.';
       const body = operation.requestBody;
       if (body && !('$ref' in body)) {
         const media = body.content['application/json'];
@@ -80,7 +80,7 @@ export function registryOpenApi(document: OpenAPIObject): OpenAPIObject {
         if (Number(status) >= 400) {
           const error: Record<string, [string, string]> = {
             '400': ['VALIDATION_ERROR', 'Check required fields and values.'],
-            '401': ['UNAUTHORIZED', 'A Clerk session token is required.'],
+            '401': ['UNAUTHORIZED', 'A database session token is required.'],
             '403': [
               'FORBIDDEN',
               'This operation requires administrator permission.',

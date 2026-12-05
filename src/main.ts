@@ -31,8 +31,8 @@ async function bootstrap() {
     )
     .setVersion('1.0.0')
     .addBearerAuth(
-      { type: 'http', scheme: 'bearer', bearerFormat: 'Clerk session token' },
-      'clerk',
+      { type: 'http', scheme: 'bearer', bearerFormat: 'database session token' },
+      'session',
     )
     .build();
   SwaggerModule.setup(

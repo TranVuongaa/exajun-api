@@ -31,6 +31,7 @@ export class RegistryErrorFilter implements ExceptionFilter {
             409: 'CONFLICT',
             413: 'FILE_TOO_LARGE',
             422: 'UNPROCESSABLE_ENTITY',
+            429: 'TOO_MANY_REQUESTS',
             503: 'UNAVAILABLE',
           } as Record<number, string>
         )[status] ?? 'HTTP_ERROR';

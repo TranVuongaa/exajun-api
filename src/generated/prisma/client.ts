@@ -126,3 +126,18 @@ export type robots = Prisma.robotsModel
  * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
  */
 export type sites = Prisma.sitesModel
+/**
+ * Model users
+ * 
+ */
+export type users = Prisma.usersModel
+/**
+ * Model sessions
+ * 
+ */
+export type sessions = Prisma.sessionsModel
+/**
+ * Model login_attempts
+ * 
+ */
+export type login_attempts = Prisma.login_attemptsModel

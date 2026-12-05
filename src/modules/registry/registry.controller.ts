@@ -71,7 +71,7 @@ function PageResponse(
   );
 }
 @ApiTags('Robot Registry')
-@ApiBearerAuth('clerk')
+@ApiBearerAuth('session')
 @ApiHeader({
   name: 'X-Organization-Id',
   required: false,
@@ -86,7 +86,7 @@ function PageResponse(
 @ApiResponse({
   status: 401,
   type: D.ErrorDto,
-  description: 'Missing or expired Clerk session token.',
+  description: 'Missing or expired database session token.',
 })
 @ApiResponse({
   status: 403,

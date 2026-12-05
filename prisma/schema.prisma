@@ -274,3 +274,30 @@ model sites {
   @@unique([org_id, plant_name, line_name])
   @@schema("registry")
 }
+
+model users {
+ id String @id
+ email String @unique
+ name String
+ password_hash String
+ disabled Boolean @default(false)
+ created_at DateTime @default(now()) @db.Timestamptz(6)
+ sessions sessions[]
+ @@schema("registry")
+}
+model sessions {
+ token_hash String @id
+ user_id String
+ password_hash_at_issue String
+ expires_at DateTime @db.Timestamptz(6)
+ created_at DateTime @default(now()) @db.Timestamptz(6)
+ user users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+ @@index([expires_at], map: "sessions_expiry")
+ @@schema("registry")
+}
+model login_attempts {
+ email_hash String @id
+ attempts Int
+ reset_at DateTime @db.Timestamptz(6)
+ @@schema("registry")
+}

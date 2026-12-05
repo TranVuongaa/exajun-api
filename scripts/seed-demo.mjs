@@ -1,26 +1,15 @@
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { createClerkClient } from '@clerk/backend';
 import { createHash } from 'node:crypto';
 const userId = process.env.DEMO_USER_ID;
-if (
-  !process.env.DATABASE_URL ||
-  !userId?.startsWith('user_') ||
-  !process.env.CLERK_SECRET_KEY
-)
-  throw new Error(
-    'Set DATABASE_URL, CLERK_SECRET_KEY and DEMO_USER_ID (an existing Clerk user ID).',
-  );
-await createClerkClient({
-  secretKey: process.env.CLERK_SECRET_KEY,
-}).users.getUser(userId);
-const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
-});
+if (!process.env.DATABASE_URL || !userId) throw new Error('Set DATABASE_URL and DEMO_USER_ID to an existing database user ID.');
+const prisma = new PrismaClient({adapter: new PrismaPg({connectionString:process.env.DATABASE_URL})});
 const org = '00000000-0000-4000-8000-000000000001';
 const uuid = (prefix, n) =>
   `${prefix}0000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 try {
+  const users=await prisma.$queryRawUnsafe('SELECT id FROM registry.users WHERE id=$1 AND disabled=false',userId);
+  if(!users.length)throw new Error('Create an enabled database account before seeding.');
   await prisma.$transaction(
     async (tx) => {
       const c = {
