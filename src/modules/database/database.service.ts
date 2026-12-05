@@ -37,10 +37,13 @@ export function transactionQueries(
 
 @Injectable()
 export class DatabaseService implements OnModuleDestroy {
-  private readonly prisma = process.env.DATABASE_URL
+  // Prisma Compute reserves DATABASE_URL; use an application-owned key on Cloud.
+  private readonly connectionString =
+    process.env.REGISTRY_DATABASE_URL || process.env.DATABASE_URL;
+  private readonly prisma = this.connectionString
     ? new PrismaClient({
         adapter: new PrismaPg({
-          connectionString: process.env.DATABASE_URL,
+          connectionString: this.connectionString,
           max: 5,
           connectionTimeoutMillis: 5000,
           idleTimeoutMillis: 30000,
@@ -52,7 +55,7 @@ export class DatabaseService implements OnModuleDestroy {
   private client() {
     if (!this.prisma)
       throw new ServiceUnavailableException(
-        'Configure DATABASE_URL to use the Registry.',
+        'Configure REGISTRY_DATABASE_URL or DATABASE_URL to use the Registry.',
       );
     return this.prisma;
   }

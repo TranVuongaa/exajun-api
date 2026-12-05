@@ -22,6 +22,10 @@ For new demo installations, set `DEMO_USER_ID` to the created database user's ID
 
 Configure web `.env.local` with `API_URL=http://localhost:3001`. Run `npm ci` and `npm run dev` in `exajun-web`, then open `http://localhost:3000/sign-in`. No Clerk keys are required. `/sign-up` redirects to sign-in; account provisioning is administrative.
 
+## Prisma Compute connection
+
+On Prisma Compute, set `REGISTRY_DATABASE_URL` to the existing database's PostgreSQL connection URL in the target environment, then redeploy. `DATABASE_URL` is reserved by the platform. The API prefers `REGISTRY_DATABASE_URL` and falls back to `DATABASE_URL` for local development. Keep `DATABASE_URL` in the local ignored `.env` for `npm run db:migrate` and account provisioning; the ORM CLI still uses that key. Do not commit either connection URL.
+
 ## Sessions and authorization
 
 Passwords use Node's asynchronous scrypt with random salts. Ten failed attempts per normalized email are allowed in a 15 minute database-backed window; the next attempt returns 429. Unknown accounts and incorrect passwords return the same 401 message.
