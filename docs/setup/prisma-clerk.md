@@ -1,4 +1,6 @@
-# Prisma Postgres and Clerk
+# Prisma Postgres and Clerk (historical)
+
+Authentication has been replaced by [database authentication](database-auth.md) at the user's request. Use that guide for current setup; the notes below describe the previous integration.
 
 The API uses Prisma ORM 7 with the PostgreSQL driver adapter and Prisma Postgres cloud. Clerk owns user authentication. Registry memberships and roles remain in PostgreSQL, scoped by organization. A Clerk account alone does not grant Registry access.
 

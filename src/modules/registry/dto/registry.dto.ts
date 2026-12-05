@@ -368,7 +368,7 @@ export class MeDto {
       'Allowed actions: read, export, register, edit, import, manageGroups, reviewRequests, verifyIdentity, manageCertificates, archive.',
   })
   permissions: string[];
-  @ApiProperty({ example: 'user_demo', description: 'Clerk user ID.' })
+  @ApiProperty({ example: 'user_demo', description: 'Database user ID; legacy string IDs are preserved.' })
   userId: string;
   @ApiProperty({ format: 'uuid' }) orgId: string;
   @ApiProperty({ enum: ['viewer', 'operator', 'administrator'] }) role: string;

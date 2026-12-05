@@ -12,7 +12,7 @@ NestJS code in `src` owns the HTTP API, business logic, and access control. The 
 
 ## Authentication and storage
 
-NestJS verifies Clerk session tokens and checks Registry memberships and roles in PostgreSQL. Gateways send telemetry over HTTPS using a token specific to each robot. CORS allows the configured web origin. Prisma ORM 7 manages Prisma Postgres cloud connections and transactions. Models live in `prisma/schema.prisma`; SQL migrations live in `prisma/migrations/`. User references store Clerk string IDs. Firmware object storage is not implemented. See [setup](../setup/prisma-clerk.md).
+NestJS verifies database-backed sessions and checks current Registry memberships and roles in PostgreSQL. Users sign in with email/password from `registry.users`. Passwords are salted hashes; session tokens are hashed in the database and kept in HttpOnly web cookies. Prisma ORM 7 manages Prisma Postgres connections and transactions. Models live in `prisma/schema.prisma`; SQL migrations live in `prisma/migrations/`. Existing string user IDs are preserved for audit continuity. See [database authentication setup](../setup/database-auth.md).
 
 ## Run locally
 
