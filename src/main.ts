@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { registryOpenApi } from './modules/registry/registry-openapi.js';
 import { loadEnvFile } from 'node:process';
 import { ValidationPipe } from '@nestjs/common';
@@ -8,6 +9,7 @@ import { AppModule } from './app.module.js';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 if (existsSync('.env')) loadEnvFile('.env');
+const swaggerAssets = fileURLToPath(new URL('./swagger-ui/', import.meta.url));
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -41,6 +43,7 @@ async function bootstrap() {
     () => registryOpenApi(SwaggerModule.createDocument(app, config)),
     {
       jsonDocumentUrl: 'docs-json',
+      customSwaggerUiPath: existsSync(swaggerAssets) ? swaggerAssets : undefined,
     },
   );
   await app.listen(process.env.PORT ?? 3000);
