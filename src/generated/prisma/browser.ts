@@ -117,3 +117,33 @@ export type sessions = Prisma.sessionsModel
  * 
  */
 export type login_attempts = Prisma.login_attemptsModel
+/**
+ * Model device_assignments
+ * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+ */
+export type device_assignments = Prisma.device_assignmentsModel
+/**
+ * Model device_documents
+ * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+ */
+export type device_documents = Prisma.device_documentsModel
+/**
+ * Model device_services
+ * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+ */
+export type device_services = Prisma.device_servicesModel
+/**
+ * Model devices
+ * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+ */
+export type devices = Prisma.devicesModel
+/**
+ * Model robot_component_slots
+ * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+ */
+export type robot_component_slots = Prisma.robot_component_slotsModel

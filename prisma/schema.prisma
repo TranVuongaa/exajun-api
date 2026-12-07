@@ -11,10 +11,6 @@ datasource db {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model audit_events {
-  resource_type String @default("robot")
-  resource_id String? @db.Uuid
-  request_id String @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  safe_changes Json @default("{}")
   id            String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   org_id        String        @db.Uuid
   robot_id      String?       @db.Uuid
@@ -23,10 +19,15 @@ model audit_events {
   message       String
   occurred_at   DateTime      @default(now()) @db.Timestamptz(6)
   is_demo       Boolean       @default(false)
+  resource_type String        @default("robot")
+  resource_id   String?       @db.Uuid
+  request_id    String        @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  safe_changes  Json          @default("{}")
   organizations organizations @relation(fields: [org_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
   robots        robots?       @relation(fields: [org_id, robot_id], references: [org_id, id], onDelete: NoAction, onUpdate: NoAction)
 
   @@index([org_id, robot_id, occurred_at(sort: Desc), id(sort: Desc)], map: "audit_history")
+  @@index([org_id, resource_type, resource_id, occurred_at(sort: Desc), id(sort: Desc)], map: "device_audit_history")
   @@schema("registry")
 }
 
@@ -38,10 +39,10 @@ model certificate_operations {
   robot_id   String   @db.Uuid
   kind       String
   status     String
-  attempts   Int      @default(0)
   error_code String?
   is_demo    Boolean  @default(true)
   created_at DateTime @default(now()) @db.Timestamptz(6)
+  attempts   Int      @default(0)
   robots     robots   @relation(fields: [org_id, robot_id], references: [org_id, id], onDelete: NoAction, onUpdate: NoAction)
 
   @@unique([org_id, robot_id], map: "certificate_running", where: raw("(status = ANY (ARRAY['queued'::text, 'processing'::text]))"))
@@ -125,19 +126,21 @@ model notifications {
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model organizations {
-  id                String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name              String
-  is_demo           Boolean            @default(false)
-  next_robot_number Int                @default(1)
-  audit_events      audit_events[]
-  groups            groups[]
-  idempotency_keys  idempotency_keys[]
-  import_batches    import_batches[]
-  memberships       memberships[]
-  owners            owners[]
-  robot_models      robot_models[]
-  robots            robots[]
-  sites             sites[]
+  id                 String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name               String
+  is_demo            Boolean            @default(false)
+  next_robot_number  Int                @default(1)
+  next_device_number Int                @default(1)
+  audit_events       audit_events[]
+  devices            devices[]
+  groups             groups[]
+  idempotency_keys   idempotency_keys[]
+  import_batches     import_batches[]
+  memberships        memberships[]
+  owners             owners[]
+  robot_models       robot_models[]
+  robots             robots[]
+  sites              sites[]
 
   @@schema("registry")
 }
@@ -207,13 +210,14 @@ model robot_groups {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model robot_models {
-  id            String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  org_id        String        @db.Uuid
-  name          String
-  type          String
-  capabilities  Json          @default("[]")
-  organizations organizations @relation(fields: [org_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  robots        robots[]
+  id                    String                  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  org_id                String                  @db.Uuid
+  name                  String
+  type                  String
+  capabilities          Json                    @default("[]")
+  robot_component_slots robot_component_slots[]
+  organizations         organizations           @relation(fields: [org_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  robots                robots[]
 
   @@unique([org_id, id])
   @@schema("registry")
@@ -244,6 +248,7 @@ model robots {
   updated_at             DateTime                @default(now()) @db.Timestamptz(6)
   audit_events           audit_events[]
   certificate_operations certificate_operations?
+  device_assignments     device_assignments[]
   notifications          notifications[]
   registration_requests  registration_requests?
   robot_certificates     robot_certificates?
@@ -276,28 +281,153 @@ model sites {
 }
 
 model users {
- id String @id
- email String @unique
- name String
- password_hash String
- disabled Boolean @default(false)
- created_at DateTime @default(now()) @db.Timestamptz(6)
- sessions sessions[]
- @@schema("registry")
+  id            String     @id
+  email         String     @unique
+  name          String
+  password_hash String
+  disabled      Boolean    @default(false)
+  created_at    DateTime   @default(now()) @db.Timestamptz(6)
+  sessions      sessions[]
+
+  @@schema("registry")
 }
+
 model sessions {
- token_hash String @id
- user_id String
- password_hash_at_issue String
- expires_at DateTime @db.Timestamptz(6)
- created_at DateTime @default(now()) @db.Timestamptz(6)
- user users @relation(fields: [user_id], references: [id], onDelete: Cascade)
- @@index([expires_at], map: "sessions_expiry")
- @@schema("registry")
+  token_hash             String   @id
+  user_id                String
+  password_hash_at_issue String
+  expires_at             DateTime @db.Timestamptz(6)
+  created_at             DateTime @default(now()) @db.Timestamptz(6)
+  user                   users    @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([expires_at], map: "sessions_expiry")
+  @@schema("registry")
 }
+
 model login_attempts {
- email_hash String @id
- attempts Int
- reset_at DateTime @db.Timestamptz(6)
- @@schema("registry")
+  email_hash String   @id
+  attempts   Int
+  reset_at   DateTime @db.Timestamptz(6)
+
+  @@schema("registry")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model device_assignments {
+  id                    String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  org_id                String                @db.Uuid
+  device_id             String                @db.Uuid
+  robot_id              String                @db.Uuid
+  model_id              String                @db.Uuid
+  slot_key              String
+  assigned_at           DateTime              @default(now()) @db.Timestamptz(6)
+  ended_at              DateTime?             @db.Timestamptz(6)
+  actor_id              String
+  reason                String
+  devices               devices               @relation(fields: [org_id, device_id], references: [org_id, id], onDelete: NoAction, onUpdate: NoAction)
+  robot_component_slots robot_component_slots @relation(fields: [org_id, model_id, slot_key], references: [org_id, model_id, slot_key], onDelete: NoAction, onUpdate: NoAction)
+  robots                robots                @relation(fields: [org_id, robot_id], references: [org_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([org_id, device_id], map: "device_current_assignment", where: raw("(ended_at IS NULL)"))
+  @@unique([org_id, robot_id, slot_key], map: "device_slot_occupancy", where: raw("(ended_at IS NULL)"))
+  @@index([org_id, device_id, assigned_at(sort: Desc)], map: "device_assignment_history")
+  @@schema("registry")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model device_documents {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  org_id     String    @db.Uuid
+  device_id  String    @db.Uuid
+  kind       String
+  title      String
+  url        String?
+  issued_on  DateTime? @db.Date
+  expires_on DateTime? @db.Date
+  is_demo    Boolean   @default(false)
+  devices    devices   @relation(fields: [org_id, device_id], references: [org_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([org_id, device_id, id], map: "device_document_device")
+  @@schema("registry")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model device_services {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  org_id       String    @db.Uuid
+  device_id    String    @db.Uuid
+  kind         String
+  due_date     DateTime  @db.Date
+  status       String    @default("scheduled")
+  performed_at DateTime? @db.Timestamptz(6)
+  completed_at DateTime? @db.Timestamptz(6)
+  cancelled_at DateTime? @db.Timestamptz(6)
+  notes        String?
+  reason       String?
+  actor_id     String
+  version      Int       @default(1)
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime  @default(now()) @db.Timestamptz(6)
+  devices      devices   @relation(fields: [org_id, device_id], references: [org_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([org_id, id])
+  @@index([org_id, device_id, kind, status, due_date], map: "device_service_device")
+  @@index([org_id, status, due_date, id], map: "device_service_due")
+  @@schema("registry")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model devices {
+  id                 String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  org_id             String              @db.Uuid
+  display_id         String
+  name               String
+  serial             String
+  type               String
+  interface          String
+  capabilities       String[]            @default([])
+  specs              Json                @default("[]")
+  firmware           String?
+  image_url          String?
+  lifecycle          String              @default("active")
+  observed_health    String              @default("unknown")
+  last_seen_at       DateTime?           @db.Timestamptz(6)
+  version            Int                 @default(1)
+  is_demo            Boolean             @default(false)
+  created_at         DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime            @default(now()) @db.Timestamptz(6)
+  device_assignments device_assignments?
+  device_documents   device_documents[]
+  device_services    device_services[]
+  organizations      organizations       @relation(fields: [org_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([org_id, display_id])
+  @@unique([org_id, id])
+  @@unique([org_id, serial])
+  @@index([org_id, lifecycle, type, id], map: "devices_inventory")
+  @@schema("registry")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model robot_component_slots {
+  org_id                      String                  @db.Uuid
+  model_id                    String                  @db.Uuid
+  slot_key                    String
+  label                       String
+  parent_slot_key             String?
+  allowed_types               String[]                @default([])
+  allowed_interfaces          String[]                @default([])
+  required_capabilities       String[]                @default([])
+  device_assignments          device_assignments[]
+  robot_models                robot_models            @relation(fields: [org_id, model_id], references: [org_id, id], onDelete: NoAction, onUpdate: NoAction)
+  robot_component_slots       robot_component_slots?  @relation("robot_component_slotsTorobot_component_slots", fields: [org_id, model_id, parent_slot_key], references: [org_id, model_id, slot_key], onDelete: NoAction, onUpdate: NoAction)
+  other_robot_component_slots robot_component_slots[] @relation("robot_component_slotsTorobot_component_slots")
+
+  @@id([org_id, model_id, slot_key])
+  @@schema("registry")
 }

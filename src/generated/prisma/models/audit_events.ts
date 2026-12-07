@@ -25,9 +25,6 @@ export type AggregateAudit_events = {
 }
 
 export type Audit_eventsMinAggregateOutputType = {
-  resource_type: string | null
-  resource_id: string | null
-  request_id: string | null
   id: string | null
   org_id: string | null
   robot_id: string | null
@@ -36,12 +33,12 @@ export type Audit_eventsMinAggregateOutputType = {
   message: string | null
   occurred_at: Date | null
   is_demo: boolean | null
+  resource_type: string | null
+  resource_id: string | null
+  request_id: string | null
 }
 
 export type Audit_eventsMaxAggregateOutputType = {
-  resource_type: string | null
-  resource_id: string | null
-  request_id: string | null
   id: string | null
   org_id: string | null
   robot_id: string | null
@@ -50,13 +47,12 @@ export type Audit_eventsMaxAggregateOutputType = {
   message: string | null
   occurred_at: Date | null
   is_demo: boolean | null
+  resource_type: string | null
+  resource_id: string | null
+  request_id: string | null
 }
 
 export type Audit_eventsCountAggregateOutputType = {
-  resource_type: number
-  resource_id: number
-  request_id: number
-  safe_changes: number
   id: number
   org_id: number
   robot_id: number
@@ -65,14 +61,15 @@ export type Audit_eventsCountAggregateOutputType = {
   message: number
   occurred_at: number
   is_demo: number
+  resource_type: number
+  resource_id: number
+  request_id: number
+  safe_changes: number
   _all: number
 }
 
 
 export type Audit_eventsMinAggregateInputType = {
-  resource_type?: true
-  resource_id?: true
-  request_id?: true
   id?: true
   org_id?: true
   robot_id?: true
@@ -81,12 +78,12 @@ export type Audit_eventsMinAggregateInputType = {
   message?: true
   occurred_at?: true
   is_demo?: true
+  resource_type?: true
+  resource_id?: true
+  request_id?: true
 }
 
 export type Audit_eventsMaxAggregateInputType = {
-  resource_type?: true
-  resource_id?: true
-  request_id?: true
   id?: true
   org_id?: true
   robot_id?: true
@@ -95,21 +92,24 @@ export type Audit_eventsMaxAggregateInputType = {
   message?: true
   occurred_at?: true
   is_demo?: true
+  resource_type?: true
+  resource_id?: true
+  request_id?: true
 }
 
 export type Audit_eventsCountAggregateInputType = {
+  id?: true
+  org_id?: true
+  robot_id?: true
+  actor_id?: true
+  action?: true
+  message?: true
+  occurred_at?: true
+  is_demo?: true
   resource_type?: true
   resource_id?: true
   request_id?: true
   safe_changes?: true
-  id?: true
-  org_id?: true
-  robot_id?: true
-  actor_id?: true
-  action?: true
-  message?: true
-  occurred_at?: true
-  is_demo?: true
   _all?: true
 }
 
@@ -186,10 +186,6 @@ export type audit_eventsGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 export type Audit_eventsGroupByOutputType = {
-  resource_type: string
-  resource_id: string | null
-  request_id: string
-  safe_changes: runtime.JsonValue
   id: string
   org_id: string
   robot_id: string | null
@@ -198,6 +194,10 @@ export type Audit_eventsGroupByOutputType = {
   message: string
   occurred_at: Date
   is_demo: boolean
+  resource_type: string
+  resource_id: string | null
+  request_id: string
+  safe_changes: runtime.JsonValue
   _count: Audit_eventsCountAggregateOutputType | null
   _min: Audit_eventsMinAggregateOutputType | null
   _max: Audit_eventsMaxAggregateOutputType | null
@@ -222,10 +222,6 @@ export type audit_eventsWhereInput = {
   AND?: Prisma.audit_eventsWhereInput | Prisma.audit_eventsWhereInput[]
   OR?: Prisma.audit_eventsWhereInput[]
   NOT?: Prisma.audit_eventsWhereInput | Prisma.audit_eventsWhereInput[]
-  resource_type?: Prisma.StringFilter<"audit_events"> | string
-  resource_id?: Prisma.UuidNullableFilter<"audit_events"> | string | null
-  request_id?: Prisma.UuidFilter<"audit_events"> | string
-  safe_changes?: Prisma.JsonFilter<"audit_events">
   id?: Prisma.UuidFilter<"audit_events"> | string
   org_id?: Prisma.UuidFilter<"audit_events"> | string
   robot_id?: Prisma.UuidNullableFilter<"audit_events"> | string | null
@@ -234,15 +230,15 @@ export type audit_eventsWhereInput = {
   message?: Prisma.StringFilter<"audit_events"> | string
   occurred_at?: Prisma.DateTimeFilter<"audit_events"> | Date | string
   is_demo?: Prisma.BoolFilter<"audit_events"> | boolean
+  resource_type?: Prisma.StringFilter<"audit_events"> | string
+  resource_id?: Prisma.UuidNullableFilter<"audit_events"> | string | null
+  request_id?: Prisma.UuidFilter<"audit_events"> | string
+  safe_changes?: Prisma.JsonFilter<"audit_events">
   organizations?: Prisma.XOR<Prisma.OrganizationsScalarRelationFilter, Prisma.organizationsWhereInput>
   robots?: Prisma.XOR<Prisma.RobotsNullableScalarRelationFilter, Prisma.robotsWhereInput> | null
 }
 
 export type audit_eventsOrderByWithRelationInput = {
-  resource_type?: Prisma.SortOrder
-  resource_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  request_id?: Prisma.SortOrder
-  safe_changes?: Prisma.SortOrder
   id?: Prisma.SortOrder
   org_id?: Prisma.SortOrder
   robot_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -251,6 +247,10 @@ export type audit_eventsOrderByWithRelationInput = {
   message?: Prisma.SortOrder
   occurred_at?: Prisma.SortOrder
   is_demo?: Prisma.SortOrder
+  resource_type?: Prisma.SortOrder
+  resource_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  request_id?: Prisma.SortOrder
+  safe_changes?: Prisma.SortOrder
   organizations?: Prisma.organizationsOrderByWithRelationInput
   robots?: Prisma.robotsOrderByWithRelationInput
 }
@@ -260,10 +260,6 @@ export type audit_eventsWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.audit_eventsWhereInput | Prisma.audit_eventsWhereInput[]
   OR?: Prisma.audit_eventsWhereInput[]
   NOT?: Prisma.audit_eventsWhereInput | Prisma.audit_eventsWhereInput[]
-  resource_type?: Prisma.StringFilter<"audit_events"> | string
-  resource_id?: Prisma.UuidNullableFilter<"audit_events"> | string | null
-  request_id?: Prisma.UuidFilter<"audit_events"> | string
-  safe_changes?: Prisma.JsonFilter<"audit_events">
   org_id?: Prisma.UuidFilter<"audit_events"> | string
   robot_id?: Prisma.UuidNullableFilter<"audit_events"> | string | null
   actor_id?: Prisma.StringFilter<"audit_events"> | string
@@ -271,15 +267,15 @@ export type audit_eventsWhereUniqueInput = Prisma.AtLeast<{
   message?: Prisma.StringFilter<"audit_events"> | string
   occurred_at?: Prisma.DateTimeFilter<"audit_events"> | Date | string
   is_demo?: Prisma.BoolFilter<"audit_events"> | boolean
+  resource_type?: Prisma.StringFilter<"audit_events"> | string
+  resource_id?: Prisma.UuidNullableFilter<"audit_events"> | string | null
+  request_id?: Prisma.UuidFilter<"audit_events"> | string
+  safe_changes?: Prisma.JsonFilter<"audit_events">
   organizations?: Prisma.XOR<Prisma.OrganizationsScalarRelationFilter, Prisma.organizationsWhereInput>
   robots?: Prisma.XOR<Prisma.RobotsNullableScalarRelationFilter, Prisma.robotsWhereInput> | null
 }, "id">
 
 export type audit_eventsOrderByWithAggregationInput = {
-  resource_type?: Prisma.SortOrder
-  resource_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  request_id?: Prisma.SortOrder
-  safe_changes?: Prisma.SortOrder
   id?: Prisma.SortOrder
   org_id?: Prisma.SortOrder
   robot_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -288,6 +284,10 @@ export type audit_eventsOrderByWithAggregationInput = {
   message?: Prisma.SortOrder
   occurred_at?: Prisma.SortOrder
   is_demo?: Prisma.SortOrder
+  resource_type?: Prisma.SortOrder
+  resource_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  request_id?: Prisma.SortOrder
+  safe_changes?: Prisma.SortOrder
   _count?: Prisma.audit_eventsCountOrderByAggregateInput
   _max?: Prisma.audit_eventsMaxOrderByAggregateInput
   _min?: Prisma.audit_eventsMinOrderByAggregateInput
@@ -297,10 +297,6 @@ export type audit_eventsScalarWhereWithAggregatesInput = {
   AND?: Prisma.audit_eventsScalarWhereWithAggregatesInput | Prisma.audit_eventsScalarWhereWithAggregatesInput[]
   OR?: Prisma.audit_eventsScalarWhereWithAggregatesInput[]
   NOT?: Prisma.audit_eventsScalarWhereWithAggregatesInput | Prisma.audit_eventsScalarWhereWithAggregatesInput[]
-  resource_type?: Prisma.StringWithAggregatesFilter<"audit_events"> | string
-  resource_id?: Prisma.UuidNullableWithAggregatesFilter<"audit_events"> | string | null
-  request_id?: Prisma.UuidWithAggregatesFilter<"audit_events"> | string
-  safe_changes?: Prisma.JsonWithAggregatesFilter<"audit_events">
   id?: Prisma.UuidWithAggregatesFilter<"audit_events"> | string
   org_id?: Prisma.UuidWithAggregatesFilter<"audit_events"> | string
   robot_id?: Prisma.UuidNullableWithAggregatesFilter<"audit_events"> | string | null
@@ -309,28 +305,28 @@ export type audit_eventsScalarWhereWithAggregatesInput = {
   message?: Prisma.StringWithAggregatesFilter<"audit_events"> | string
   occurred_at?: Prisma.DateTimeWithAggregatesFilter<"audit_events"> | Date | string
   is_demo?: Prisma.BoolWithAggregatesFilter<"audit_events"> | boolean
+  resource_type?: Prisma.StringWithAggregatesFilter<"audit_events"> | string
+  resource_id?: Prisma.UuidNullableWithAggregatesFilter<"audit_events"> | string | null
+  request_id?: Prisma.UuidWithAggregatesFilter<"audit_events"> | string
+  safe_changes?: Prisma.JsonWithAggregatesFilter<"audit_events">
 }
 
 export type audit_eventsCreateInput = {
-  resource_type?: string
-  resource_id?: string | null
-  request_id?: string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   actor_id: string
   action: string
   message: string
   occurred_at?: Date | string
   is_demo?: boolean
+  resource_type?: string
+  resource_id?: string | null
+  request_id?: string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   organizations: Prisma.organizationsCreateNestedOneWithoutAudit_eventsInput
   robots?: Prisma.robotsCreateNestedOneWithoutAudit_eventsInput
 }
 
 export type audit_eventsUncheckedCreateInput = {
-  resource_type?: string
-  resource_id?: string | null
-  request_id?: string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   org_id: string
   robot_id?: string | null
@@ -339,28 +335,28 @@ export type audit_eventsUncheckedCreateInput = {
   message: string
   occurred_at?: Date | string
   is_demo?: boolean
+  resource_type?: string
+  resource_id?: string | null
+  request_id?: string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type audit_eventsUpdateInput = {
-  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
-  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  request_id?: Prisma.StringFieldUpdateOperationsInput | string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   actor_id?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
+  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  request_id?: Prisma.StringFieldUpdateOperationsInput | string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   organizations?: Prisma.organizationsUpdateOneRequiredWithoutAudit_eventsNestedInput
   robots?: Prisma.robotsUpdateOneWithoutAudit_eventsNestedInput
 }
 
 export type audit_eventsUncheckedUpdateInput = {
-  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
-  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  request_id?: Prisma.StringFieldUpdateOperationsInput | string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   org_id?: Prisma.StringFieldUpdateOperationsInput | string
   robot_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -369,13 +365,13 @@ export type audit_eventsUncheckedUpdateInput = {
   message?: Prisma.StringFieldUpdateOperationsInput | string
   occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
+  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  request_id?: Prisma.StringFieldUpdateOperationsInput | string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type audit_eventsCreateManyInput = {
-  resource_type?: string
-  resource_id?: string | null
-  request_id?: string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   org_id: string
   robot_id?: string | null
@@ -384,26 +380,26 @@ export type audit_eventsCreateManyInput = {
   message: string
   occurred_at?: Date | string
   is_demo?: boolean
+  resource_type?: string
+  resource_id?: string | null
+  request_id?: string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type audit_eventsUpdateManyMutationInput = {
-  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
-  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  request_id?: Prisma.StringFieldUpdateOperationsInput | string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   actor_id?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-}
-
-export type audit_eventsUncheckedUpdateManyInput = {
   resource_type?: Prisma.StringFieldUpdateOperationsInput | string
   resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   request_id?: Prisma.StringFieldUpdateOperationsInput | string
   safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+}
+
+export type audit_eventsUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   org_id?: Prisma.StringFieldUpdateOperationsInput | string
   robot_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -412,27 +408,28 @@ export type audit_eventsUncheckedUpdateManyInput = {
   message?: Prisma.StringFieldUpdateOperationsInput | string
   occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
+  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  request_id?: Prisma.StringFieldUpdateOperationsInput | string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type audit_eventsCountOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  org_id?: Prisma.SortOrder
+  robot_id?: Prisma.SortOrder
+  actor_id?: Prisma.SortOrder
+  action?: Prisma.SortOrder
+  message?: Prisma.SortOrder
+  occurred_at?: Prisma.SortOrder
+  is_demo?: Prisma.SortOrder
   resource_type?: Prisma.SortOrder
   resource_id?: Prisma.SortOrder
   request_id?: Prisma.SortOrder
   safe_changes?: Prisma.SortOrder
-  id?: Prisma.SortOrder
-  org_id?: Prisma.SortOrder
-  robot_id?: Prisma.SortOrder
-  actor_id?: Prisma.SortOrder
-  action?: Prisma.SortOrder
-  message?: Prisma.SortOrder
-  occurred_at?: Prisma.SortOrder
-  is_demo?: Prisma.SortOrder
 }
 
 export type audit_eventsMaxOrderByAggregateInput = {
-  resource_type?: Prisma.SortOrder
-  resource_id?: Prisma.SortOrder
-  request_id?: Prisma.SortOrder
   id?: Prisma.SortOrder
   org_id?: Prisma.SortOrder
   robot_id?: Prisma.SortOrder
@@ -441,12 +438,12 @@ export type audit_eventsMaxOrderByAggregateInput = {
   message?: Prisma.SortOrder
   occurred_at?: Prisma.SortOrder
   is_demo?: Prisma.SortOrder
+  resource_type?: Prisma.SortOrder
+  resource_id?: Prisma.SortOrder
+  request_id?: Prisma.SortOrder
 }
 
 export type audit_eventsMinOrderByAggregateInput = {
-  resource_type?: Prisma.SortOrder
-  resource_id?: Prisma.SortOrder
-  request_id?: Prisma.SortOrder
   id?: Prisma.SortOrder
   org_id?: Prisma.SortOrder
   robot_id?: Prisma.SortOrder
@@ -455,6 +452,9 @@ export type audit_eventsMinOrderByAggregateInput = {
   message?: Prisma.SortOrder
   occurred_at?: Prisma.SortOrder
   is_demo?: Prisma.SortOrder
+  resource_type?: Prisma.SortOrder
+  resource_id?: Prisma.SortOrder
+  request_id?: Prisma.SortOrder
 }
 
 export type Audit_eventsListRelationFilter = {
@@ -471,16 +471,16 @@ export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type audit_eventsCreateNestedManyWithoutOrganizationsInput = {
@@ -568,24 +568,20 @@ export type audit_eventsUncheckedUpdateManyWithoutRobotsNestedInput = {
 }
 
 export type audit_eventsCreateWithoutOrganizationsInput = {
-  resource_type?: string
-  resource_id?: string | null
-  request_id?: string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   actor_id: string
   action: string
   message: string
   occurred_at?: Date | string
   is_demo?: boolean
-  robots?: Prisma.robotsCreateNestedOneWithoutAudit_eventsInput
-}
-
-export type audit_eventsUncheckedCreateWithoutOrganizationsInput = {
   resource_type?: string
   resource_id?: string | null
   request_id?: string
   safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robots?: Prisma.robotsCreateNestedOneWithoutAudit_eventsInput
+}
+
+export type audit_eventsUncheckedCreateWithoutOrganizationsInput = {
   id?: string
   robot_id?: string | null
   actor_id: string
@@ -593,6 +589,10 @@ export type audit_eventsUncheckedCreateWithoutOrganizationsInput = {
   message: string
   occurred_at?: Date | string
   is_demo?: boolean
+  resource_type?: string
+  resource_id?: string | null
+  request_id?: string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type audit_eventsCreateOrConnectWithoutOrganizationsInput = {
@@ -625,10 +625,6 @@ export type audit_eventsScalarWhereInput = {
   AND?: Prisma.audit_eventsScalarWhereInput | Prisma.audit_eventsScalarWhereInput[]
   OR?: Prisma.audit_eventsScalarWhereInput[]
   NOT?: Prisma.audit_eventsScalarWhereInput | Prisma.audit_eventsScalarWhereInput[]
-  resource_type?: Prisma.StringFilter<"audit_events"> | string
-  resource_id?: Prisma.UuidNullableFilter<"audit_events"> | string | null
-  request_id?: Prisma.UuidFilter<"audit_events"> | string
-  safe_changes?: Prisma.JsonFilter<"audit_events">
   id?: Prisma.UuidFilter<"audit_events"> | string
   org_id?: Prisma.UuidFilter<"audit_events"> | string
   robot_id?: Prisma.UuidNullableFilter<"audit_events"> | string | null
@@ -637,33 +633,37 @@ export type audit_eventsScalarWhereInput = {
   message?: Prisma.StringFilter<"audit_events"> | string
   occurred_at?: Prisma.DateTimeFilter<"audit_events"> | Date | string
   is_demo?: Prisma.BoolFilter<"audit_events"> | boolean
+  resource_type?: Prisma.StringFilter<"audit_events"> | string
+  resource_id?: Prisma.UuidNullableFilter<"audit_events"> | string | null
+  request_id?: Prisma.UuidFilter<"audit_events"> | string
+  safe_changes?: Prisma.JsonFilter<"audit_events">
 }
 
 export type audit_eventsCreateWithoutRobotsInput = {
-  resource_type?: string
-  resource_id?: string | null
-  request_id?: string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   actor_id: string
   action: string
   message: string
   occurred_at?: Date | string
   is_demo?: boolean
+  resource_type?: string
+  resource_id?: string | null
+  request_id?: string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   organizations: Prisma.organizationsCreateNestedOneWithoutAudit_eventsInput
 }
 
 export type audit_eventsUncheckedCreateWithoutRobotsInput = {
-  resource_type?: string
-  resource_id?: string | null
-  request_id?: string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   actor_id: string
   action: string
   message: string
   occurred_at?: Date | string
   is_demo?: boolean
+  resource_type?: string
+  resource_id?: string | null
+  request_id?: string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type audit_eventsCreateOrConnectWithoutRobotsInput = {
@@ -693,10 +693,6 @@ export type audit_eventsUpdateManyWithWhereWithoutRobotsInput = {
 }
 
 export type audit_eventsCreateManyOrganizationsInput = {
-  resource_type?: string
-  resource_id?: string | null
-  request_id?: string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: string
   robot_id?: string | null
   actor_id: string
@@ -704,110 +700,110 @@ export type audit_eventsCreateManyOrganizationsInput = {
   message: string
   occurred_at?: Date | string
   is_demo?: boolean
-}
-
-export type audit_eventsUpdateWithoutOrganizationsInput = {
-  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
-  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  request_id?: Prisma.StringFieldUpdateOperationsInput | string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  actor_id?: Prisma.StringFieldUpdateOperationsInput | string
-  action?: Prisma.StringFieldUpdateOperationsInput | string
-  message?: Prisma.StringFieldUpdateOperationsInput | string
-  occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  robots?: Prisma.robotsUpdateOneWithoutAudit_eventsNestedInput
-}
-
-export type audit_eventsUncheckedUpdateWithoutOrganizationsInput = {
-  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
-  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  request_id?: Prisma.StringFieldUpdateOperationsInput | string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  robot_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actor_id?: Prisma.StringFieldUpdateOperationsInput | string
-  action?: Prisma.StringFieldUpdateOperationsInput | string
-  message?: Prisma.StringFieldUpdateOperationsInput | string
-  occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-}
-
-export type audit_eventsUncheckedUpdateManyWithoutOrganizationsInput = {
-  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
-  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  request_id?: Prisma.StringFieldUpdateOperationsInput | string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  robot_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  actor_id?: Prisma.StringFieldUpdateOperationsInput | string
-  action?: Prisma.StringFieldUpdateOperationsInput | string
-  message?: Prisma.StringFieldUpdateOperationsInput | string
-  occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-}
-
-export type audit_eventsCreateManyRobotsInput = {
   resource_type?: string
   resource_id?: string | null
   request_id?: string
   safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+}
+
+export type audit_eventsUpdateWithoutOrganizationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  actor_id?: Prisma.StringFieldUpdateOperationsInput | string
+  action?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
+  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  request_id?: Prisma.StringFieldUpdateOperationsInput | string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robots?: Prisma.robotsUpdateOneWithoutAudit_eventsNestedInput
+}
+
+export type audit_eventsUncheckedUpdateWithoutOrganizationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  robot_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actor_id?: Prisma.StringFieldUpdateOperationsInput | string
+  action?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
+  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  request_id?: Prisma.StringFieldUpdateOperationsInput | string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+}
+
+export type audit_eventsUncheckedUpdateManyWithoutOrganizationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  robot_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actor_id?: Prisma.StringFieldUpdateOperationsInput | string
+  action?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
+  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  request_id?: Prisma.StringFieldUpdateOperationsInput | string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+}
+
+export type audit_eventsCreateManyRobotsInput = {
   id?: string
   actor_id: string
   action: string
   message: string
   occurred_at?: Date | string
   is_demo?: boolean
+  resource_type?: string
+  resource_id?: string | null
+  request_id?: string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type audit_eventsUpdateWithoutRobotsInput = {
-  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
-  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  request_id?: Prisma.StringFieldUpdateOperationsInput | string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   actor_id?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
+  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  request_id?: Prisma.StringFieldUpdateOperationsInput | string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   organizations?: Prisma.organizationsUpdateOneRequiredWithoutAudit_eventsNestedInput
 }
 
 export type audit_eventsUncheckedUpdateWithoutRobotsInput = {
-  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
-  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  request_id?: Prisma.StringFieldUpdateOperationsInput | string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   actor_id?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
+  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  request_id?: Prisma.StringFieldUpdateOperationsInput | string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type audit_eventsUncheckedUpdateManyWithoutRobotsInput = {
-  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
-  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  request_id?: Prisma.StringFieldUpdateOperationsInput | string
-  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   actor_id?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   occurred_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resource_type?: Prisma.StringFieldUpdateOperationsInput | string
+  resource_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  request_id?: Prisma.StringFieldUpdateOperationsInput | string
+  safe_changes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 
 
 export type audit_eventsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  resource_type?: boolean
-  resource_id?: boolean
-  request_id?: boolean
-  safe_changes?: boolean
   id?: boolean
   org_id?: boolean
   robot_id?: boolean
@@ -816,15 +812,15 @@ export type audit_eventsSelect<ExtArgs extends runtime.Types.Extensions.Internal
   message?: boolean
   occurred_at?: boolean
   is_demo?: boolean
+  resource_type?: boolean
+  resource_id?: boolean
+  request_id?: boolean
+  safe_changes?: boolean
   organizations?: boolean | Prisma.organizationsDefaultArgs<ExtArgs>
   robots?: boolean | Prisma.audit_events$robotsArgs<ExtArgs>
 }, ExtArgs["result"]["audit_events"]>
 
 export type audit_eventsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  resource_type?: boolean
-  resource_id?: boolean
-  request_id?: boolean
-  safe_changes?: boolean
   id?: boolean
   org_id?: boolean
   robot_id?: boolean
@@ -833,15 +829,15 @@ export type audit_eventsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   message?: boolean
   occurred_at?: boolean
   is_demo?: boolean
+  resource_type?: boolean
+  resource_id?: boolean
+  request_id?: boolean
+  safe_changes?: boolean
   organizations?: boolean | Prisma.organizationsDefaultArgs<ExtArgs>
   robots?: boolean | Prisma.audit_events$robotsArgs<ExtArgs>
 }, ExtArgs["result"]["audit_events"]>
 
 export type audit_eventsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  resource_type?: boolean
-  resource_id?: boolean
-  request_id?: boolean
-  safe_changes?: boolean
   id?: boolean
   org_id?: boolean
   robot_id?: boolean
@@ -850,15 +846,15 @@ export type audit_eventsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   message?: boolean
   occurred_at?: boolean
   is_demo?: boolean
+  resource_type?: boolean
+  resource_id?: boolean
+  request_id?: boolean
+  safe_changes?: boolean
   organizations?: boolean | Prisma.organizationsDefaultArgs<ExtArgs>
   robots?: boolean | Prisma.audit_events$robotsArgs<ExtArgs>
 }, ExtArgs["result"]["audit_events"]>
 
 export type audit_eventsSelectScalar = {
-  resource_type?: boolean
-  resource_id?: boolean
-  request_id?: boolean
-  safe_changes?: boolean
   id?: boolean
   org_id?: boolean
   robot_id?: boolean
@@ -867,9 +863,13 @@ export type audit_eventsSelectScalar = {
   message?: boolean
   occurred_at?: boolean
   is_demo?: boolean
+  resource_type?: boolean
+  resource_id?: boolean
+  request_id?: boolean
+  safe_changes?: boolean
 }
 
-export type audit_eventsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"resource_type" | "resource_id" | "request_id" | "safe_changes" | "id" | "org_id" | "robot_id" | "actor_id" | "action" | "message" | "occurred_at" | "is_demo", ExtArgs["result"]["audit_events"]>
+export type audit_eventsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "org_id" | "robot_id" | "actor_id" | "action" | "message" | "occurred_at" | "is_demo" | "resource_type" | "resource_id" | "request_id" | "safe_changes", ExtArgs["result"]["audit_events"]>
 export type audit_eventsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organizations?: boolean | Prisma.organizationsDefaultArgs<ExtArgs>
   robots?: boolean | Prisma.audit_events$robotsArgs<ExtArgs>
@@ -890,10 +890,6 @@ export type $audit_eventsPayload<ExtArgs extends runtime.Types.Extensions.Intern
     robots: Prisma.$robotsPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    resource_type: string
-    resource_id: string | null
-    request_id: string
-    safe_changes: runtime.JsonValue
     id: string
     org_id: string
     robot_id: string | null
@@ -902,6 +898,10 @@ export type $audit_eventsPayload<ExtArgs extends runtime.Types.Extensions.Intern
     message: string
     occurred_at: Date
     is_demo: boolean
+    resource_type: string
+    resource_id: string | null
+    request_id: string
+    safe_changes: runtime.JsonValue
   }, ExtArgs["result"]["audit_events"]>
   composites: {}
 }
@@ -985,8 +985,8 @@ export interface audit_eventsDelegate<ExtArgs extends runtime.Types.Extensions.I
    * // Get first 10 Audit_events
    * const audit_events = await prisma.audit_events.findMany({ take: 10 })
    * 
-   * // Only select the `resource_type`
-   * const audit_eventsWithResource_typeOnly = await prisma.audit_events.findMany({ select: { resource_type: true } })
+   * // Only select the `id`
+   * const audit_eventsWithIdOnly = await prisma.audit_events.findMany({ select: { id: true } })
    * 
    */
   findMany<T extends audit_eventsFindManyArgs>(args?: Prisma.SelectSubset<T, audit_eventsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$audit_eventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1030,9 +1030,9 @@ export interface audit_eventsDelegate<ExtArgs extends runtime.Types.Extensions.I
    *   ]
    * })
    * 
-   * // Create many Audit_events and only return the `resource_type`
-   * const audit_eventsWithResource_typeOnly = await prisma.audit_events.createManyAndReturn({
-   *   select: { resource_type: true },
+   * // Create many Audit_events and only return the `id`
+   * const audit_eventsWithIdOnly = await prisma.audit_events.createManyAndReturn({
+   *   select: { id: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1121,9 +1121,9 @@ export interface audit_eventsDelegate<ExtArgs extends runtime.Types.Extensions.I
    *   ]
    * })
    * 
-   * // Update zero or more Audit_events and only return the `resource_type`
-   * const audit_eventsWithResource_typeOnly = await prisma.audit_events.updateManyAndReturn({
-   *   select: { resource_type: true },
+   * // Update zero or more Audit_events and only return the `id`
+   * const audit_eventsWithIdOnly = await prisma.audit_events.updateManyAndReturn({
+   *   select: { id: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1327,10 +1327,6 @@ export interface Prisma__audit_eventsClient<T, Null = never, ExtArgs extends run
  * Fields of the audit_events model
  */
 export interface audit_eventsFieldRefs {
-  readonly resource_type: Prisma.FieldRef<"audit_events", 'String'>
-  readonly resource_id: Prisma.FieldRef<"audit_events", 'String'>
-  readonly request_id: Prisma.FieldRef<"audit_events", 'String'>
-  readonly safe_changes: Prisma.FieldRef<"audit_events", 'Json'>
   readonly id: Prisma.FieldRef<"audit_events", 'String'>
   readonly org_id: Prisma.FieldRef<"audit_events", 'String'>
   readonly robot_id: Prisma.FieldRef<"audit_events", 'String'>
@@ -1339,6 +1335,10 @@ export interface audit_eventsFieldRefs {
   readonly message: Prisma.FieldRef<"audit_events", 'String'>
   readonly occurred_at: Prisma.FieldRef<"audit_events", 'DateTime'>
   readonly is_demo: Prisma.FieldRef<"audit_events", 'Boolean'>
+  readonly resource_type: Prisma.FieldRef<"audit_events", 'String'>
+  readonly resource_id: Prisma.FieldRef<"audit_events", 'String'>
+  readonly request_id: Prisma.FieldRef<"audit_events", 'String'>
+  readonly safe_changes: Prisma.FieldRef<"audit_events", 'Json'>
 }
     
 

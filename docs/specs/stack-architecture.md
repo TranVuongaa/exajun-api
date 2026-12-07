@@ -16,7 +16,7 @@ NestJS verifies database-backed sessions and checks current Registry memberships
 
 ## Run locally
 
-From the repository root, `npm ci` installs dependencies, `npm run build` builds the API, and `npm run dev` starts NestJS at `http://localhost:3001`. The scaffold provides `GET /health`. The Swagger and OpenAPI URLs will be published when the API documentation is deployed.
+From the repository root, `npm ci` installs dependencies, `npm run build` builds the API, and `PORT=3001 npm run start:dev` starts NestJS at `http://localhost:3001` (the default without PORT is 3000). The scaffold provides `GET /`. Swagger UI is served at `/docs` and the raw OpenAPI document at `/docs-json`. Device Management integration is described in [the frontend guide](../api/device-management.md); remote publication remains environment-specific.
 
 ## Coding standards
 
@@ -33,7 +33,7 @@ Use lowercase NestJS filenames, separate words with hyphens, and add a suffix fo
 
 ### TypeScript and modules
 
-- Keep `strict` and `noUncheckedIndexedAccess` enabled. Give DTOs and response contracts explicit types. Use `unknown` for external data until it has been validated. ESLint rejects explicit `any`.
+- Keep `strict` and `noUncheckedIndexedAccess` enabled. Give DTOs and response contracts explicit types. Use `unknown` for external data until it has been validated. Oxlint provides type-aware lint checks.
 - Use type imports for compile-time types. Use runtime imports for providers, DTOs, and values that NestJS decorators need.
 - Controllers receive requests, validate inputs, and delegate business logic to services when needed. Use pure functions for transformations and rules that can be tested independently.
 - Keep persistence operations in the module that owns the data. Introduce a persistence adapter when the module needs to separate I/O from business logic.
@@ -45,9 +45,9 @@ Run these commands from the backend repository root using Node.js 24.
 
 | Command | Purpose |
 | --- | --- |
-| `npm run lint` | Lint the code with ESLint using TypeScript rules. |
-| `npm run format` | Format source and configuration files with Prettier. |
-| `npm run format:check` | Check formatting. |
-| `npm run typecheck` | Check TypeScript source and tests. |
-| `npm run check` | Run lint, formatting checks, and type checking. |
-| `npm run build` | Verify that the NestJS application builds. |
+| `npm run lint` | Lint source and tests with type-aware Oxlint. |
+| `npm run format` | Format source and tests with Prettier. |
+| `npm exec -- tsc --noEmit` | Check TypeScript source and tests. |
+| `npm test` | Unit and database integration tests (set TEST_DATABASE_URL for database tests). |
+| `npm run test:e2e` | Build and run HTTP contract tests. |
+| `npm run build` | Generate Prisma Client and build the production NestJS application. |

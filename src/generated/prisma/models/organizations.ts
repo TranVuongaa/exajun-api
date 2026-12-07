@@ -29,10 +29,12 @@ export type AggregateOrganizations = {
 
 export type OrganizationsAvgAggregateOutputType = {
   next_robot_number: number | null
+  next_device_number: number | null
 }
 
 export type OrganizationsSumAggregateOutputType = {
   next_robot_number: number | null
+  next_device_number: number | null
 }
 
 export type OrganizationsMinAggregateOutputType = {
@@ -40,6 +42,7 @@ export type OrganizationsMinAggregateOutputType = {
   name: string | null
   is_demo: boolean | null
   next_robot_number: number | null
+  next_device_number: number | null
 }
 
 export type OrganizationsMaxAggregateOutputType = {
@@ -47,6 +50,7 @@ export type OrganizationsMaxAggregateOutputType = {
   name: string | null
   is_demo: boolean | null
   next_robot_number: number | null
+  next_device_number: number | null
 }
 
 export type OrganizationsCountAggregateOutputType = {
@@ -54,16 +58,19 @@ export type OrganizationsCountAggregateOutputType = {
   name: number
   is_demo: number
   next_robot_number: number
+  next_device_number: number
   _all: number
 }
 
 
 export type OrganizationsAvgAggregateInputType = {
   next_robot_number?: true
+  next_device_number?: true
 }
 
 export type OrganizationsSumAggregateInputType = {
   next_robot_number?: true
+  next_device_number?: true
 }
 
 export type OrganizationsMinAggregateInputType = {
@@ -71,6 +78,7 @@ export type OrganizationsMinAggregateInputType = {
   name?: true
   is_demo?: true
   next_robot_number?: true
+  next_device_number?: true
 }
 
 export type OrganizationsMaxAggregateInputType = {
@@ -78,6 +86,7 @@ export type OrganizationsMaxAggregateInputType = {
   name?: true
   is_demo?: true
   next_robot_number?: true
+  next_device_number?: true
 }
 
 export type OrganizationsCountAggregateInputType = {
@@ -85,6 +94,7 @@ export type OrganizationsCountAggregateInputType = {
   name?: true
   is_demo?: true
   next_robot_number?: true
+  next_device_number?: true
   _all?: true
 }
 
@@ -179,6 +189,7 @@ export type OrganizationsGroupByOutputType = {
   name: string
   is_demo: boolean
   next_robot_number: number
+  next_device_number: number
   _count: OrganizationsCountAggregateOutputType | null
   _avg: OrganizationsAvgAggregateOutputType | null
   _sum: OrganizationsSumAggregateOutputType | null
@@ -209,7 +220,9 @@ export type organizationsWhereInput = {
   name?: Prisma.StringFilter<"organizations"> | string
   is_demo?: Prisma.BoolFilter<"organizations"> | boolean
   next_robot_number?: Prisma.IntFilter<"organizations"> | number
+  next_device_number?: Prisma.IntFilter<"organizations"> | number
   audit_events?: Prisma.Audit_eventsListRelationFilter
+  devices?: Prisma.DevicesListRelationFilter
   groups?: Prisma.GroupsListRelationFilter
   idempotency_keys?: Prisma.Idempotency_keysListRelationFilter
   import_batches?: Prisma.Import_batchesListRelationFilter
@@ -225,7 +238,9 @@ export type organizationsOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   is_demo?: Prisma.SortOrder
   next_robot_number?: Prisma.SortOrder
+  next_device_number?: Prisma.SortOrder
   audit_events?: Prisma.audit_eventsOrderByRelationAggregateInput
+  devices?: Prisma.devicesOrderByRelationAggregateInput
   groups?: Prisma.groupsOrderByRelationAggregateInput
   idempotency_keys?: Prisma.idempotency_keysOrderByRelationAggregateInput
   import_batches?: Prisma.import_batchesOrderByRelationAggregateInput
@@ -244,7 +259,9 @@ export type organizationsWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"organizations"> | string
   is_demo?: Prisma.BoolFilter<"organizations"> | boolean
   next_robot_number?: Prisma.IntFilter<"organizations"> | number
+  next_device_number?: Prisma.IntFilter<"organizations"> | number
   audit_events?: Prisma.Audit_eventsListRelationFilter
+  devices?: Prisma.DevicesListRelationFilter
   groups?: Prisma.GroupsListRelationFilter
   idempotency_keys?: Prisma.Idempotency_keysListRelationFilter
   import_batches?: Prisma.Import_batchesListRelationFilter
@@ -260,6 +277,7 @@ export type organizationsOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   is_demo?: Prisma.SortOrder
   next_robot_number?: Prisma.SortOrder
+  next_device_number?: Prisma.SortOrder
   _count?: Prisma.organizationsCountOrderByAggregateInput
   _avg?: Prisma.organizationsAvgOrderByAggregateInput
   _max?: Prisma.organizationsMaxOrderByAggregateInput
@@ -275,6 +293,7 @@ export type organizationsScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"organizations"> | string
   is_demo?: Prisma.BoolWithAggregatesFilter<"organizations"> | boolean
   next_robot_number?: Prisma.IntWithAggregatesFilter<"organizations"> | number
+  next_device_number?: Prisma.IntWithAggregatesFilter<"organizations"> | number
 }
 
 export type organizationsCreateInput = {
@@ -282,7 +301,9 @@ export type organizationsCreateInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesCreateNestedManyWithoutOrganizationsInput
@@ -298,7 +319,9 @@ export type organizationsUncheckedCreateInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesUncheckedCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsUncheckedCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesUncheckedCreateNestedManyWithoutOrganizationsInput
@@ -314,7 +337,9 @@ export type organizationsUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUpdateManyWithoutOrganizationsNestedInput
@@ -330,7 +355,9 @@ export type organizationsUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUncheckedUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUncheckedUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUncheckedUpdateManyWithoutOrganizationsNestedInput
@@ -346,6 +373,7 @@ export type organizationsCreateManyInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
 }
 
 export type organizationsUpdateManyMutationInput = {
@@ -353,6 +381,7 @@ export type organizationsUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type organizationsUncheckedUpdateManyInput = {
@@ -360,6 +389,7 @@ export type organizationsUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type OrganizationsScalarRelationFilter = {
@@ -372,10 +402,12 @@ export type organizationsCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   is_demo?: Prisma.SortOrder
   next_robot_number?: Prisma.SortOrder
+  next_device_number?: Prisma.SortOrder
 }
 
 export type organizationsAvgOrderByAggregateInput = {
   next_robot_number?: Prisma.SortOrder
+  next_device_number?: Prisma.SortOrder
 }
 
 export type organizationsMaxOrderByAggregateInput = {
@@ -383,6 +415,7 @@ export type organizationsMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   is_demo?: Prisma.SortOrder
   next_robot_number?: Prisma.SortOrder
+  next_device_number?: Prisma.SortOrder
 }
 
 export type organizationsMinOrderByAggregateInput = {
@@ -390,10 +423,12 @@ export type organizationsMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   is_demo?: Prisma.SortOrder
   next_robot_number?: Prisma.SortOrder
+  next_device_number?: Prisma.SortOrder
 }
 
 export type organizationsSumOrderByAggregateInput = {
   next_robot_number?: Prisma.SortOrder
+  next_device_number?: Prisma.SortOrder
 }
 
 export type organizationsCreateNestedOneWithoutAudit_eventsInput = {
@@ -522,11 +557,27 @@ export type organizationsUpdateOneRequiredWithoutSitesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.organizationsUpdateToOneWithWhereWithoutSitesInput, Prisma.organizationsUpdateWithoutSitesInput>, Prisma.organizationsUncheckedUpdateWithoutSitesInput>
 }
 
+export type organizationsCreateNestedOneWithoutDevicesInput = {
+  create?: Prisma.XOR<Prisma.organizationsCreateWithoutDevicesInput, Prisma.organizationsUncheckedCreateWithoutDevicesInput>
+  connectOrCreate?: Prisma.organizationsCreateOrConnectWithoutDevicesInput
+  connect?: Prisma.organizationsWhereUniqueInput
+}
+
+export type organizationsUpdateOneRequiredWithoutDevicesNestedInput = {
+  create?: Prisma.XOR<Prisma.organizationsCreateWithoutDevicesInput, Prisma.organizationsUncheckedCreateWithoutDevicesInput>
+  connectOrCreate?: Prisma.organizationsCreateOrConnectWithoutDevicesInput
+  upsert?: Prisma.organizationsUpsertWithoutDevicesInput
+  connect?: Prisma.organizationsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.organizationsUpdateToOneWithWhereWithoutDevicesInput, Prisma.organizationsUpdateWithoutDevicesInput>, Prisma.organizationsUncheckedUpdateWithoutDevicesInput>
+}
+
 export type organizationsCreateWithoutAudit_eventsInput = {
   id?: string
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
+  devices?: Prisma.devicesCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesCreateNestedManyWithoutOrganizationsInput
@@ -542,6 +593,8 @@ export type organizationsUncheckedCreateWithoutAudit_eventsInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
+  devices?: Prisma.devicesUncheckedCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsUncheckedCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesUncheckedCreateNestedManyWithoutOrganizationsInput
@@ -573,6 +626,8 @@ export type organizationsUpdateWithoutAudit_eventsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
+  devices?: Prisma.devicesUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUpdateManyWithoutOrganizationsNestedInput
@@ -588,6 +643,8 @@ export type organizationsUncheckedUpdateWithoutAudit_eventsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
+  devices?: Prisma.devicesUncheckedUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUncheckedUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUncheckedUpdateManyWithoutOrganizationsNestedInput
@@ -603,7 +660,9 @@ export type organizationsCreateWithoutGroupsInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesCreateNestedManyWithoutOrganizationsInput
   memberships?: Prisma.membershipsCreateNestedManyWithoutOrganizationsInput
@@ -618,7 +677,9 @@ export type organizationsUncheckedCreateWithoutGroupsInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesUncheckedCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesUncheckedCreateNestedManyWithoutOrganizationsInput
   memberships?: Prisma.membershipsUncheckedCreateNestedManyWithoutOrganizationsInput
@@ -649,7 +710,9 @@ export type organizationsUpdateWithoutGroupsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUpdateManyWithoutOrganizationsNestedInput
   memberships?: Prisma.membershipsUpdateManyWithoutOrganizationsNestedInput
@@ -664,7 +727,9 @@ export type organizationsUncheckedUpdateWithoutGroupsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUncheckedUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUncheckedUpdateManyWithoutOrganizationsNestedInput
   memberships?: Prisma.membershipsUncheckedUpdateManyWithoutOrganizationsNestedInput
@@ -679,7 +744,9 @@ export type organizationsCreateWithoutIdempotency_keysInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesCreateNestedManyWithoutOrganizationsInput
   memberships?: Prisma.membershipsCreateNestedManyWithoutOrganizationsInput
@@ -694,7 +761,9 @@ export type organizationsUncheckedCreateWithoutIdempotency_keysInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesUncheckedCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsUncheckedCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesUncheckedCreateNestedManyWithoutOrganizationsInput
   memberships?: Prisma.membershipsUncheckedCreateNestedManyWithoutOrganizationsInput
@@ -725,7 +794,9 @@ export type organizationsUpdateWithoutIdempotency_keysInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUpdateManyWithoutOrganizationsNestedInput
   memberships?: Prisma.membershipsUpdateManyWithoutOrganizationsNestedInput
@@ -740,7 +811,9 @@ export type organizationsUncheckedUpdateWithoutIdempotency_keysInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUncheckedUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUncheckedUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUncheckedUpdateManyWithoutOrganizationsNestedInput
   memberships?: Prisma.membershipsUncheckedUpdateManyWithoutOrganizationsNestedInput
@@ -755,7 +828,9 @@ export type organizationsCreateWithoutImport_batchesInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysCreateNestedManyWithoutOrganizationsInput
   memberships?: Prisma.membershipsCreateNestedManyWithoutOrganizationsInput
@@ -770,7 +845,9 @@ export type organizationsUncheckedCreateWithoutImport_batchesInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesUncheckedCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsUncheckedCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedCreateNestedManyWithoutOrganizationsInput
   memberships?: Prisma.membershipsUncheckedCreateNestedManyWithoutOrganizationsInput
@@ -801,7 +878,9 @@ export type organizationsUpdateWithoutImport_batchesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUpdateManyWithoutOrganizationsNestedInput
   memberships?: Prisma.membershipsUpdateManyWithoutOrganizationsNestedInput
@@ -816,7 +895,9 @@ export type organizationsUncheckedUpdateWithoutImport_batchesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUncheckedUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUncheckedUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedUpdateManyWithoutOrganizationsNestedInput
   memberships?: Prisma.membershipsUncheckedUpdateManyWithoutOrganizationsNestedInput
@@ -831,7 +912,9 @@ export type organizationsCreateWithoutMembershipsInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesCreateNestedManyWithoutOrganizationsInput
@@ -846,7 +929,9 @@ export type organizationsUncheckedCreateWithoutMembershipsInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesUncheckedCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsUncheckedCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesUncheckedCreateNestedManyWithoutOrganizationsInput
@@ -877,7 +962,9 @@ export type organizationsUpdateWithoutMembershipsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUpdateManyWithoutOrganizationsNestedInput
@@ -892,7 +979,9 @@ export type organizationsUncheckedUpdateWithoutMembershipsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUncheckedUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUncheckedUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUncheckedUpdateManyWithoutOrganizationsNestedInput
@@ -907,7 +996,9 @@ export type organizationsCreateWithoutOwnersInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesCreateNestedManyWithoutOrganizationsInput
@@ -922,7 +1013,9 @@ export type organizationsUncheckedCreateWithoutOwnersInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesUncheckedCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsUncheckedCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesUncheckedCreateNestedManyWithoutOrganizationsInput
@@ -953,7 +1046,9 @@ export type organizationsUpdateWithoutOwnersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUpdateManyWithoutOrganizationsNestedInput
@@ -968,7 +1063,9 @@ export type organizationsUncheckedUpdateWithoutOwnersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUncheckedUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUncheckedUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUncheckedUpdateManyWithoutOrganizationsNestedInput
@@ -983,7 +1080,9 @@ export type organizationsCreateWithoutRobot_modelsInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesCreateNestedManyWithoutOrganizationsInput
@@ -998,7 +1097,9 @@ export type organizationsUncheckedCreateWithoutRobot_modelsInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesUncheckedCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsUncheckedCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesUncheckedCreateNestedManyWithoutOrganizationsInput
@@ -1029,7 +1130,9 @@ export type organizationsUpdateWithoutRobot_modelsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUpdateManyWithoutOrganizationsNestedInput
@@ -1044,7 +1147,9 @@ export type organizationsUncheckedUpdateWithoutRobot_modelsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUncheckedUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUncheckedUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUncheckedUpdateManyWithoutOrganizationsNestedInput
@@ -1059,7 +1164,9 @@ export type organizationsCreateWithoutRobotsInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesCreateNestedManyWithoutOrganizationsInput
@@ -1074,7 +1181,9 @@ export type organizationsUncheckedCreateWithoutRobotsInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesUncheckedCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsUncheckedCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesUncheckedCreateNestedManyWithoutOrganizationsInput
@@ -1105,7 +1214,9 @@ export type organizationsUpdateWithoutRobotsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUpdateManyWithoutOrganizationsNestedInput
@@ -1120,7 +1231,9 @@ export type organizationsUncheckedUpdateWithoutRobotsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUncheckedUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUncheckedUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUncheckedUpdateManyWithoutOrganizationsNestedInput
@@ -1135,7 +1248,9 @@ export type organizationsCreateWithoutSitesInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesCreateNestedManyWithoutOrganizationsInput
@@ -1150,7 +1265,9 @@ export type organizationsUncheckedCreateWithoutSitesInput = {
   name: string
   is_demo?: boolean
   next_robot_number?: number
+  next_device_number?: number
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutOrganizationsInput
+  devices?: Prisma.devicesUncheckedCreateNestedManyWithoutOrganizationsInput
   groups?: Prisma.groupsUncheckedCreateNestedManyWithoutOrganizationsInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedCreateNestedManyWithoutOrganizationsInput
   import_batches?: Prisma.import_batchesUncheckedCreateNestedManyWithoutOrganizationsInput
@@ -1181,7 +1298,9 @@ export type organizationsUpdateWithoutSitesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUpdateManyWithoutOrganizationsNestedInput
@@ -1196,7 +1315,9 @@ export type organizationsUncheckedUpdateWithoutSitesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  devices?: Prisma.devicesUncheckedUpdateManyWithoutOrganizationsNestedInput
   groups?: Prisma.groupsUncheckedUpdateManyWithoutOrganizationsNestedInput
   idempotency_keys?: Prisma.idempotency_keysUncheckedUpdateManyWithoutOrganizationsNestedInput
   import_batches?: Prisma.import_batchesUncheckedUpdateManyWithoutOrganizationsNestedInput
@@ -1206,6 +1327,90 @@ export type organizationsUncheckedUpdateWithoutSitesInput = {
   robots?: Prisma.robotsUncheckedUpdateManyWithoutOrganizationsNestedInput
 }
 
+export type organizationsCreateWithoutDevicesInput = {
+  id?: string
+  name: string
+  is_demo?: boolean
+  next_robot_number?: number
+  next_device_number?: number
+  audit_events?: Prisma.audit_eventsCreateNestedManyWithoutOrganizationsInput
+  groups?: Prisma.groupsCreateNestedManyWithoutOrganizationsInput
+  idempotency_keys?: Prisma.idempotency_keysCreateNestedManyWithoutOrganizationsInput
+  import_batches?: Prisma.import_batchesCreateNestedManyWithoutOrganizationsInput
+  memberships?: Prisma.membershipsCreateNestedManyWithoutOrganizationsInput
+  owners?: Prisma.ownersCreateNestedManyWithoutOrganizationsInput
+  robot_models?: Prisma.robot_modelsCreateNestedManyWithoutOrganizationsInput
+  robots?: Prisma.robotsCreateNestedManyWithoutOrganizationsInput
+  sites?: Prisma.sitesCreateNestedManyWithoutOrganizationsInput
+}
+
+export type organizationsUncheckedCreateWithoutDevicesInput = {
+  id?: string
+  name: string
+  is_demo?: boolean
+  next_robot_number?: number
+  next_device_number?: number
+  audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutOrganizationsInput
+  groups?: Prisma.groupsUncheckedCreateNestedManyWithoutOrganizationsInput
+  idempotency_keys?: Prisma.idempotency_keysUncheckedCreateNestedManyWithoutOrganizationsInput
+  import_batches?: Prisma.import_batchesUncheckedCreateNestedManyWithoutOrganizationsInput
+  memberships?: Prisma.membershipsUncheckedCreateNestedManyWithoutOrganizationsInput
+  owners?: Prisma.ownersUncheckedCreateNestedManyWithoutOrganizationsInput
+  robot_models?: Prisma.robot_modelsUncheckedCreateNestedManyWithoutOrganizationsInput
+  robots?: Prisma.robotsUncheckedCreateNestedManyWithoutOrganizationsInput
+  sites?: Prisma.sitesUncheckedCreateNestedManyWithoutOrganizationsInput
+}
+
+export type organizationsCreateOrConnectWithoutDevicesInput = {
+  where: Prisma.organizationsWhereUniqueInput
+  create: Prisma.XOR<Prisma.organizationsCreateWithoutDevicesInput, Prisma.organizationsUncheckedCreateWithoutDevicesInput>
+}
+
+export type organizationsUpsertWithoutDevicesInput = {
+  update: Prisma.XOR<Prisma.organizationsUpdateWithoutDevicesInput, Prisma.organizationsUncheckedUpdateWithoutDevicesInput>
+  create: Prisma.XOR<Prisma.organizationsCreateWithoutDevicesInput, Prisma.organizationsUncheckedCreateWithoutDevicesInput>
+  where?: Prisma.organizationsWhereInput
+}
+
+export type organizationsUpdateToOneWithWhereWithoutDevicesInput = {
+  where?: Prisma.organizationsWhereInput
+  data: Prisma.XOR<Prisma.organizationsUpdateWithoutDevicesInput, Prisma.organizationsUncheckedUpdateWithoutDevicesInput>
+}
+
+export type organizationsUpdateWithoutDevicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
+  audit_events?: Prisma.audit_eventsUpdateManyWithoutOrganizationsNestedInput
+  groups?: Prisma.groupsUpdateManyWithoutOrganizationsNestedInput
+  idempotency_keys?: Prisma.idempotency_keysUpdateManyWithoutOrganizationsNestedInput
+  import_batches?: Prisma.import_batchesUpdateManyWithoutOrganizationsNestedInput
+  memberships?: Prisma.membershipsUpdateManyWithoutOrganizationsNestedInput
+  owners?: Prisma.ownersUpdateManyWithoutOrganizationsNestedInput
+  robot_models?: Prisma.robot_modelsUpdateManyWithoutOrganizationsNestedInput
+  robots?: Prisma.robotsUpdateManyWithoutOrganizationsNestedInput
+  sites?: Prisma.sitesUpdateManyWithoutOrganizationsNestedInput
+}
+
+export type organizationsUncheckedUpdateWithoutDevicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  is_demo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  next_robot_number?: Prisma.IntFieldUpdateOperationsInput | number
+  next_device_number?: Prisma.IntFieldUpdateOperationsInput | number
+  audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  groups?: Prisma.groupsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  idempotency_keys?: Prisma.idempotency_keysUncheckedUpdateManyWithoutOrganizationsNestedInput
+  import_batches?: Prisma.import_batchesUncheckedUpdateManyWithoutOrganizationsNestedInput
+  memberships?: Prisma.membershipsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  owners?: Prisma.ownersUncheckedUpdateManyWithoutOrganizationsNestedInput
+  robot_models?: Prisma.robot_modelsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  robots?: Prisma.robotsUncheckedUpdateManyWithoutOrganizationsNestedInput
+  sites?: Prisma.sitesUncheckedUpdateManyWithoutOrganizationsNestedInput
+}
+
 
 /**
  * Count Type OrganizationsCountOutputType
@@ -1213,6 +1418,7 @@ export type organizationsUncheckedUpdateWithoutSitesInput = {
 
 export type OrganizationsCountOutputType = {
   audit_events: number
+  devices: number
   groups: number
   idempotency_keys: number
   import_batches: number
@@ -1225,6 +1431,7 @@ export type OrganizationsCountOutputType = {
 
 export type OrganizationsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   audit_events?: boolean | OrganizationsCountOutputTypeCountAudit_eventsArgs
+  devices?: boolean | OrganizationsCountOutputTypeCountDevicesArgs
   groups?: boolean | OrganizationsCountOutputTypeCountGroupsArgs
   idempotency_keys?: boolean | OrganizationsCountOutputTypeCountIdempotency_keysArgs
   import_batches?: boolean | OrganizationsCountOutputTypeCountImport_batchesArgs
@@ -1250,6 +1457,13 @@ export type OrganizationsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Type
  */
 export type OrganizationsCountOutputTypeCountAudit_eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.audit_eventsWhereInput
+}
+
+/**
+ * OrganizationsCountOutputType without action
+ */
+export type OrganizationsCountOutputTypeCountDevicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.devicesWhereInput
 }
 
 /**
@@ -1314,7 +1528,9 @@ export type organizationsSelect<ExtArgs extends runtime.Types.Extensions.Interna
   name?: boolean
   is_demo?: boolean
   next_robot_number?: boolean
+  next_device_number?: boolean
   audit_events?: boolean | Prisma.organizations$audit_eventsArgs<ExtArgs>
+  devices?: boolean | Prisma.organizations$devicesArgs<ExtArgs>
   groups?: boolean | Prisma.organizations$groupsArgs<ExtArgs>
   idempotency_keys?: boolean | Prisma.organizations$idempotency_keysArgs<ExtArgs>
   import_batches?: boolean | Prisma.organizations$import_batchesArgs<ExtArgs>
@@ -1331,6 +1547,7 @@ export type organizationsSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   name?: boolean
   is_demo?: boolean
   next_robot_number?: boolean
+  next_device_number?: boolean
 }, ExtArgs["result"]["organizations"]>
 
 export type organizationsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1338,6 +1555,7 @@ export type organizationsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   name?: boolean
   is_demo?: boolean
   next_robot_number?: boolean
+  next_device_number?: boolean
 }, ExtArgs["result"]["organizations"]>
 
 export type organizationsSelectScalar = {
@@ -1345,11 +1563,13 @@ export type organizationsSelectScalar = {
   name?: boolean
   is_demo?: boolean
   next_robot_number?: boolean
+  next_device_number?: boolean
 }
 
-export type organizationsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "is_demo" | "next_robot_number", ExtArgs["result"]["organizations"]>
+export type organizationsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "is_demo" | "next_robot_number" | "next_device_number", ExtArgs["result"]["organizations"]>
 export type organizationsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   audit_events?: boolean | Prisma.organizations$audit_eventsArgs<ExtArgs>
+  devices?: boolean | Prisma.organizations$devicesArgs<ExtArgs>
   groups?: boolean | Prisma.organizations$groupsArgs<ExtArgs>
   idempotency_keys?: boolean | Prisma.organizations$idempotency_keysArgs<ExtArgs>
   import_batches?: boolean | Prisma.organizations$import_batchesArgs<ExtArgs>
@@ -1367,6 +1587,7 @@ export type $organizationsPayload<ExtArgs extends runtime.Types.Extensions.Inter
   name: "organizations"
   objects: {
     audit_events: Prisma.$audit_eventsPayload<ExtArgs>[]
+    devices: Prisma.$devicesPayload<ExtArgs>[]
     groups: Prisma.$groupsPayload<ExtArgs>[]
     idempotency_keys: Prisma.$idempotency_keysPayload<ExtArgs>[]
     import_batches: Prisma.$import_batchesPayload<ExtArgs>[]
@@ -1381,6 +1602,7 @@ export type $organizationsPayload<ExtArgs extends runtime.Types.Extensions.Inter
     name: string
     is_demo: boolean
     next_robot_number: number
+    next_device_number: number
   }, ExtArgs["result"]["organizations"]>
   composites: {}
 }
@@ -1776,6 +1998,7 @@ readonly fields: organizationsFieldRefs;
 export interface Prisma__organizationsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   audit_events<T extends Prisma.organizations$audit_eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.organizations$audit_eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$audit_eventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  devices<T extends Prisma.organizations$devicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.organizations$devicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$devicesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   groups<T extends Prisma.organizations$groupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.organizations$groupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$groupsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   idempotency_keys<T extends Prisma.organizations$idempotency_keysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.organizations$idempotency_keysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$idempotency_keysPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   import_batches<T extends Prisma.organizations$import_batchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.organizations$import_batchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$import_batchesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1817,6 +2040,7 @@ export interface organizationsFieldRefs {
   readonly name: Prisma.FieldRef<"organizations", 'String'>
   readonly is_demo: Prisma.FieldRef<"organizations", 'Boolean'>
   readonly next_robot_number: Prisma.FieldRef<"organizations", 'Int'>
+  readonly next_device_number: Prisma.FieldRef<"organizations", 'Int'>
 }
     
 
@@ -2231,6 +2455,30 @@ export type organizations$audit_eventsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.Audit_eventsScalarFieldEnum | Prisma.Audit_eventsScalarFieldEnum[]
+}
+
+/**
+ * organizations.devices
+ */
+export type organizations$devicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the devices
+   */
+  select?: Prisma.devicesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the devices
+   */
+  omit?: Prisma.devicesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.devicesInclude<ExtArgs> | null
+  where?: Prisma.devicesWhereInput
+  orderBy?: Prisma.devicesOrderByWithRelationInput | Prisma.devicesOrderByWithRelationInput[]
+  cursor?: Prisma.devicesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DevicesScalarFieldEnum | Prisma.DevicesScalarFieldEnum[]
 }
 
 /**

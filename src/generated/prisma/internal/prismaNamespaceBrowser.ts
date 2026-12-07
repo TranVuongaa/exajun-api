@@ -68,7 +68,12 @@ export const ModelName = {
   sites: 'sites',
   users: 'users',
   sessions: 'sessions',
-  login_attempts: 'login_attempts'
+  login_attempts: 'login_attempts',
+  device_assignments: 'device_assignments',
+  device_documents: 'device_documents',
+  device_services: 'device_services',
+  devices: 'devices',
+  robot_component_slots: 'robot_component_slots'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -88,10 +93,6 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 
 export const Audit_eventsScalarFieldEnum = {
-  resource_type: 'resource_type',
-  resource_id: 'resource_id',
-  request_id: 'request_id',
-  safe_changes: 'safe_changes',
   id: 'id',
   org_id: 'org_id',
   robot_id: 'robot_id',
@@ -99,7 +100,11 @@ export const Audit_eventsScalarFieldEnum = {
   action: 'action',
   message: 'message',
   occurred_at: 'occurred_at',
-  is_demo: 'is_demo'
+  is_demo: 'is_demo',
+  resource_type: 'resource_type',
+  resource_id: 'resource_id',
+  request_id: 'request_id',
+  safe_changes: 'safe_changes'
 } as const
 
 export type Audit_eventsScalarFieldEnum = (typeof Audit_eventsScalarFieldEnum)[keyof typeof Audit_eventsScalarFieldEnum]
@@ -111,10 +116,10 @@ export const Certificate_operationsScalarFieldEnum = {
   robot_id: 'robot_id',
   kind: 'kind',
   status: 'status',
-  attempts: 'attempts',
   error_code: 'error_code',
   is_demo: 'is_demo',
-  created_at: 'created_at'
+  created_at: 'created_at',
+  attempts: 'attempts'
 } as const
 
 export type Certificate_operationsScalarFieldEnum = (typeof Certificate_operationsScalarFieldEnum)[keyof typeof Certificate_operationsScalarFieldEnum]
@@ -184,7 +189,8 @@ export const OrganizationsScalarFieldEnum = {
   id: 'id',
   name: 'name',
   is_demo: 'is_demo',
-  next_robot_number: 'next_robot_number'
+  next_robot_number: 'next_robot_number',
+  next_device_number: 'next_device_number'
 } as const
 
 export type OrganizationsScalarFieldEnum = (typeof OrganizationsScalarFieldEnum)[keyof typeof OrganizationsScalarFieldEnum]
@@ -316,6 +322,96 @@ export const Login_attemptsScalarFieldEnum = {
 } as const
 
 export type Login_attemptsScalarFieldEnum = (typeof Login_attemptsScalarFieldEnum)[keyof typeof Login_attemptsScalarFieldEnum]
+
+
+export const Device_assignmentsScalarFieldEnum = {
+  id: 'id',
+  org_id: 'org_id',
+  device_id: 'device_id',
+  robot_id: 'robot_id',
+  model_id: 'model_id',
+  slot_key: 'slot_key',
+  assigned_at: 'assigned_at',
+  ended_at: 'ended_at',
+  actor_id: 'actor_id',
+  reason: 'reason'
+} as const
+
+export type Device_assignmentsScalarFieldEnum = (typeof Device_assignmentsScalarFieldEnum)[keyof typeof Device_assignmentsScalarFieldEnum]
+
+
+export const Device_documentsScalarFieldEnum = {
+  id: 'id',
+  org_id: 'org_id',
+  device_id: 'device_id',
+  kind: 'kind',
+  title: 'title',
+  url: 'url',
+  issued_on: 'issued_on',
+  expires_on: 'expires_on',
+  is_demo: 'is_demo'
+} as const
+
+export type Device_documentsScalarFieldEnum = (typeof Device_documentsScalarFieldEnum)[keyof typeof Device_documentsScalarFieldEnum]
+
+
+export const Device_servicesScalarFieldEnum = {
+  id: 'id',
+  org_id: 'org_id',
+  device_id: 'device_id',
+  kind: 'kind',
+  due_date: 'due_date',
+  status: 'status',
+  performed_at: 'performed_at',
+  completed_at: 'completed_at',
+  cancelled_at: 'cancelled_at',
+  notes: 'notes',
+  reason: 'reason',
+  actor_id: 'actor_id',
+  version: 'version',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Device_servicesScalarFieldEnum = (typeof Device_servicesScalarFieldEnum)[keyof typeof Device_servicesScalarFieldEnum]
+
+
+export const DevicesScalarFieldEnum = {
+  id: 'id',
+  org_id: 'org_id',
+  display_id: 'display_id',
+  name: 'name',
+  serial: 'serial',
+  type: 'type',
+  interface: 'interface',
+  capabilities: 'capabilities',
+  specs: 'specs',
+  firmware: 'firmware',
+  image_url: 'image_url',
+  lifecycle: 'lifecycle',
+  observed_health: 'observed_health',
+  last_seen_at: 'last_seen_at',
+  version: 'version',
+  is_demo: 'is_demo',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type DevicesScalarFieldEnum = (typeof DevicesScalarFieldEnum)[keyof typeof DevicesScalarFieldEnum]
+
+
+export const Robot_component_slotsScalarFieldEnum = {
+  org_id: 'org_id',
+  model_id: 'model_id',
+  slot_key: 'slot_key',
+  label: 'label',
+  parent_slot_key: 'parent_slot_key',
+  allowed_types: 'allowed_types',
+  allowed_interfaces: 'allowed_interfaces',
+  required_capabilities: 'required_capabilities'
+} as const
+
+export type Robot_component_slotsScalarFieldEnum = (typeof Robot_component_slotsScalarFieldEnum)[keyof typeof Robot_component_slotsScalarFieldEnum]
 
 
 export const SortOrder = {

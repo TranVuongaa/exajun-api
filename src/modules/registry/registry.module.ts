@@ -7,6 +7,7 @@ import { RegistryController } from './registry.controller.js';
 import { RegistryRepository } from './registry.repository.js';
 import { RegistryService } from './registry.service.js';
 @Module({
+  exports: [DatabaseService, LocalAuthService, RegistryAuthGuard],
   controllers: [RegistryController, LocalAuthController],
   providers: [
     DatabaseService,

@@ -414,7 +414,12 @@ export const ModelName = {
   sites: 'sites',
   users: 'users',
   sessions: 'sessions',
-  login_attempts: 'login_attempts'
+  login_attempts: 'login_attempts',
+  device_assignments: 'device_assignments',
+  device_documents: 'device_documents',
+  device_services: 'device_services',
+  devices: 'devices',
+  robot_component_slots: 'robot_component_slots'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -430,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "audit_events" | "certificate_operations" | "groups" | "idempotency_keys" | "import_batches" | "memberships" | "notifications" | "organizations" | "owners" | "registration_requests" | "robot_certificates" | "robot_groups" | "robot_models" | "robots" | "sites" | "users" | "sessions" | "login_attempts"
+    modelProps: "audit_events" | "certificate_operations" | "groups" | "idempotency_keys" | "import_batches" | "memberships" | "notifications" | "organizations" | "owners" | "registration_requests" | "robot_certificates" | "robot_groups" | "robot_models" | "robots" | "sites" | "users" | "sessions" | "login_attempts" | "device_assignments" | "device_documents" | "device_services" | "devices" | "robot_component_slots"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1766,6 +1771,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    device_assignments: {
+      payload: Prisma.$device_assignmentsPayload<ExtArgs>
+      fields: Prisma.device_assignmentsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.device_assignmentsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_assignmentsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.device_assignmentsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_assignmentsPayload>
+        }
+        findFirst: {
+          args: Prisma.device_assignmentsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_assignmentsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.device_assignmentsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_assignmentsPayload>
+        }
+        findMany: {
+          args: Prisma.device_assignmentsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_assignmentsPayload>[]
+        }
+        create: {
+          args: Prisma.device_assignmentsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_assignmentsPayload>
+        }
+        createMany: {
+          args: Prisma.device_assignmentsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.device_assignmentsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_assignmentsPayload>[]
+        }
+        delete: {
+          args: Prisma.device_assignmentsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_assignmentsPayload>
+        }
+        update: {
+          args: Prisma.device_assignmentsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_assignmentsPayload>
+        }
+        deleteMany: {
+          args: Prisma.device_assignmentsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.device_assignmentsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.device_assignmentsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_assignmentsPayload>[]
+        }
+        upsert: {
+          args: Prisma.device_assignmentsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_assignmentsPayload>
+        }
+        aggregate: {
+          args: Prisma.Device_assignmentsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDevice_assignments>
+        }
+        groupBy: {
+          args: Prisma.device_assignmentsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Device_assignmentsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.device_assignmentsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Device_assignmentsCountAggregateOutputType> | number
+        }
+      }
+    }
+    device_documents: {
+      payload: Prisma.$device_documentsPayload<ExtArgs>
+      fields: Prisma.device_documentsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.device_documentsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_documentsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.device_documentsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_documentsPayload>
+        }
+        findFirst: {
+          args: Prisma.device_documentsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_documentsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.device_documentsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_documentsPayload>
+        }
+        findMany: {
+          args: Prisma.device_documentsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_documentsPayload>[]
+        }
+        create: {
+          args: Prisma.device_documentsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_documentsPayload>
+        }
+        createMany: {
+          args: Prisma.device_documentsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.device_documentsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_documentsPayload>[]
+        }
+        delete: {
+          args: Prisma.device_documentsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_documentsPayload>
+        }
+        update: {
+          args: Prisma.device_documentsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_documentsPayload>
+        }
+        deleteMany: {
+          args: Prisma.device_documentsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.device_documentsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.device_documentsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_documentsPayload>[]
+        }
+        upsert: {
+          args: Prisma.device_documentsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_documentsPayload>
+        }
+        aggregate: {
+          args: Prisma.Device_documentsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDevice_documents>
+        }
+        groupBy: {
+          args: Prisma.device_documentsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Device_documentsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.device_documentsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Device_documentsCountAggregateOutputType> | number
+        }
+      }
+    }
+    device_services: {
+      payload: Prisma.$device_servicesPayload<ExtArgs>
+      fields: Prisma.device_servicesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.device_servicesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_servicesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.device_servicesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_servicesPayload>
+        }
+        findFirst: {
+          args: Prisma.device_servicesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_servicesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.device_servicesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_servicesPayload>
+        }
+        findMany: {
+          args: Prisma.device_servicesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_servicesPayload>[]
+        }
+        create: {
+          args: Prisma.device_servicesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_servicesPayload>
+        }
+        createMany: {
+          args: Prisma.device_servicesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.device_servicesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_servicesPayload>[]
+        }
+        delete: {
+          args: Prisma.device_servicesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_servicesPayload>
+        }
+        update: {
+          args: Prisma.device_servicesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_servicesPayload>
+        }
+        deleteMany: {
+          args: Prisma.device_servicesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.device_servicesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.device_servicesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_servicesPayload>[]
+        }
+        upsert: {
+          args: Prisma.device_servicesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$device_servicesPayload>
+        }
+        aggregate: {
+          args: Prisma.Device_servicesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDevice_services>
+        }
+        groupBy: {
+          args: Prisma.device_servicesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Device_servicesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.device_servicesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Device_servicesCountAggregateOutputType> | number
+        }
+      }
+    }
+    devices: {
+      payload: Prisma.$devicesPayload<ExtArgs>
+      fields: Prisma.devicesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.devicesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devicesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.devicesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devicesPayload>
+        }
+        findFirst: {
+          args: Prisma.devicesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devicesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.devicesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devicesPayload>
+        }
+        findMany: {
+          args: Prisma.devicesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devicesPayload>[]
+        }
+        create: {
+          args: Prisma.devicesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devicesPayload>
+        }
+        createMany: {
+          args: Prisma.devicesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.devicesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devicesPayload>[]
+        }
+        delete: {
+          args: Prisma.devicesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devicesPayload>
+        }
+        update: {
+          args: Prisma.devicesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devicesPayload>
+        }
+        deleteMany: {
+          args: Prisma.devicesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.devicesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.devicesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devicesPayload>[]
+        }
+        upsert: {
+          args: Prisma.devicesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$devicesPayload>
+        }
+        aggregate: {
+          args: Prisma.DevicesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDevices>
+        }
+        groupBy: {
+          args: Prisma.devicesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DevicesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.devicesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DevicesCountAggregateOutputType> | number
+        }
+      }
+    }
+    robot_component_slots: {
+      payload: Prisma.$robot_component_slotsPayload<ExtArgs>
+      fields: Prisma.robot_component_slotsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.robot_component_slotsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$robot_component_slotsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.robot_component_slotsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$robot_component_slotsPayload>
+        }
+        findFirst: {
+          args: Prisma.robot_component_slotsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$robot_component_slotsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.robot_component_slotsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$robot_component_slotsPayload>
+        }
+        findMany: {
+          args: Prisma.robot_component_slotsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$robot_component_slotsPayload>[]
+        }
+        create: {
+          args: Prisma.robot_component_slotsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$robot_component_slotsPayload>
+        }
+        createMany: {
+          args: Prisma.robot_component_slotsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.robot_component_slotsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$robot_component_slotsPayload>[]
+        }
+        delete: {
+          args: Prisma.robot_component_slotsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$robot_component_slotsPayload>
+        }
+        update: {
+          args: Prisma.robot_component_slotsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$robot_component_slotsPayload>
+        }
+        deleteMany: {
+          args: Prisma.robot_component_slotsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.robot_component_slotsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.robot_component_slotsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$robot_component_slotsPayload>[]
+        }
+        upsert: {
+          args: Prisma.robot_component_slotsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$robot_component_slotsPayload>
+        }
+        aggregate: {
+          args: Prisma.Robot_component_slotsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRobot_component_slots>
+        }
+        groupBy: {
+          args: Prisma.robot_component_slotsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Robot_component_slotsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.robot_component_slotsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Robot_component_slotsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1806,10 +2181,6 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 
 export const Audit_eventsScalarFieldEnum = {
-  resource_type: 'resource_type',
-  resource_id: 'resource_id',
-  request_id: 'request_id',
-  safe_changes: 'safe_changes',
   id: 'id',
   org_id: 'org_id',
   robot_id: 'robot_id',
@@ -1817,7 +2188,11 @@ export const Audit_eventsScalarFieldEnum = {
   action: 'action',
   message: 'message',
   occurred_at: 'occurred_at',
-  is_demo: 'is_demo'
+  is_demo: 'is_demo',
+  resource_type: 'resource_type',
+  resource_id: 'resource_id',
+  request_id: 'request_id',
+  safe_changes: 'safe_changes'
 } as const
 
 export type Audit_eventsScalarFieldEnum = (typeof Audit_eventsScalarFieldEnum)[keyof typeof Audit_eventsScalarFieldEnum]
@@ -1829,10 +2204,10 @@ export const Certificate_operationsScalarFieldEnum = {
   robot_id: 'robot_id',
   kind: 'kind',
   status: 'status',
-  attempts: 'attempts',
   error_code: 'error_code',
   is_demo: 'is_demo',
-  created_at: 'created_at'
+  created_at: 'created_at',
+  attempts: 'attempts'
 } as const
 
 export type Certificate_operationsScalarFieldEnum = (typeof Certificate_operationsScalarFieldEnum)[keyof typeof Certificate_operationsScalarFieldEnum]
@@ -1902,7 +2277,8 @@ export const OrganizationsScalarFieldEnum = {
   id: 'id',
   name: 'name',
   is_demo: 'is_demo',
-  next_robot_number: 'next_robot_number'
+  next_robot_number: 'next_robot_number',
+  next_device_number: 'next_device_number'
 } as const
 
 export type OrganizationsScalarFieldEnum = (typeof OrganizationsScalarFieldEnum)[keyof typeof OrganizationsScalarFieldEnum]
@@ -2036,6 +2412,96 @@ export const Login_attemptsScalarFieldEnum = {
 export type Login_attemptsScalarFieldEnum = (typeof Login_attemptsScalarFieldEnum)[keyof typeof Login_attemptsScalarFieldEnum]
 
 
+export const Device_assignmentsScalarFieldEnum = {
+  id: 'id',
+  org_id: 'org_id',
+  device_id: 'device_id',
+  robot_id: 'robot_id',
+  model_id: 'model_id',
+  slot_key: 'slot_key',
+  assigned_at: 'assigned_at',
+  ended_at: 'ended_at',
+  actor_id: 'actor_id',
+  reason: 'reason'
+} as const
+
+export type Device_assignmentsScalarFieldEnum = (typeof Device_assignmentsScalarFieldEnum)[keyof typeof Device_assignmentsScalarFieldEnum]
+
+
+export const Device_documentsScalarFieldEnum = {
+  id: 'id',
+  org_id: 'org_id',
+  device_id: 'device_id',
+  kind: 'kind',
+  title: 'title',
+  url: 'url',
+  issued_on: 'issued_on',
+  expires_on: 'expires_on',
+  is_demo: 'is_demo'
+} as const
+
+export type Device_documentsScalarFieldEnum = (typeof Device_documentsScalarFieldEnum)[keyof typeof Device_documentsScalarFieldEnum]
+
+
+export const Device_servicesScalarFieldEnum = {
+  id: 'id',
+  org_id: 'org_id',
+  device_id: 'device_id',
+  kind: 'kind',
+  due_date: 'due_date',
+  status: 'status',
+  performed_at: 'performed_at',
+  completed_at: 'completed_at',
+  cancelled_at: 'cancelled_at',
+  notes: 'notes',
+  reason: 'reason',
+  actor_id: 'actor_id',
+  version: 'version',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Device_servicesScalarFieldEnum = (typeof Device_servicesScalarFieldEnum)[keyof typeof Device_servicesScalarFieldEnum]
+
+
+export const DevicesScalarFieldEnum = {
+  id: 'id',
+  org_id: 'org_id',
+  display_id: 'display_id',
+  name: 'name',
+  serial: 'serial',
+  type: 'type',
+  interface: 'interface',
+  capabilities: 'capabilities',
+  specs: 'specs',
+  firmware: 'firmware',
+  image_url: 'image_url',
+  lifecycle: 'lifecycle',
+  observed_health: 'observed_health',
+  last_seen_at: 'last_seen_at',
+  version: 'version',
+  is_demo: 'is_demo',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type DevicesScalarFieldEnum = (typeof DevicesScalarFieldEnum)[keyof typeof DevicesScalarFieldEnum]
+
+
+export const Robot_component_slotsScalarFieldEnum = {
+  org_id: 'org_id',
+  model_id: 'model_id',
+  slot_key: 'slot_key',
+  label: 'label',
+  parent_slot_key: 'parent_slot_key',
+  allowed_types: 'allowed_types',
+  allowed_interfaces: 'allowed_interfaces',
+  required_capabilities: 'required_capabilities'
+} as const
+
+export type Robot_component_slotsScalarFieldEnum = (typeof Robot_component_slotsScalarFieldEnum)[keyof typeof Robot_component_slotsScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2097,20 +2563,6 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -2128,6 +2580,20 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2327,6 +2793,11 @@ export type GlobalOmitConfig = {
   users?: Prisma.usersOmit
   sessions?: Prisma.sessionsOmit
   login_attempts?: Prisma.login_attemptsOmit
+  device_assignments?: Prisma.device_assignmentsOmit
+  device_documents?: Prisma.device_documentsOmit
+  device_services?: Prisma.device_servicesOmit
+  devices?: Prisma.devicesOmit
+  robot_component_slots?: Prisma.robot_component_slotsOmit
 }
 
 /* Types for Logging */

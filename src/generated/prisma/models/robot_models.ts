@@ -178,6 +178,7 @@ export type robot_modelsWhereInput = {
   name?: Prisma.StringFilter<"robot_models"> | string
   type?: Prisma.StringFilter<"robot_models"> | string
   capabilities?: Prisma.JsonFilter<"robot_models">
+  robot_component_slots?: Prisma.Robot_component_slotsListRelationFilter
   organizations?: Prisma.XOR<Prisma.OrganizationsScalarRelationFilter, Prisma.organizationsWhereInput>
   robots?: Prisma.RobotsListRelationFilter
 }
@@ -188,6 +189,7 @@ export type robot_modelsOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   capabilities?: Prisma.SortOrder
+  robot_component_slots?: Prisma.robot_component_slotsOrderByRelationAggregateInput
   organizations?: Prisma.organizationsOrderByWithRelationInput
   robots?: Prisma.robotsOrderByRelationAggregateInput
 }
@@ -202,6 +204,7 @@ export type robot_modelsWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"robot_models"> | string
   type?: Prisma.StringFilter<"robot_models"> | string
   capabilities?: Prisma.JsonFilter<"robot_models">
+  robot_component_slots?: Prisma.Robot_component_slotsListRelationFilter
   organizations?: Prisma.XOR<Prisma.OrganizationsScalarRelationFilter, Prisma.organizationsWhereInput>
   robots?: Prisma.RobotsListRelationFilter
 }, "id" | "org_id_id">
@@ -233,6 +236,7 @@ export type robot_modelsCreateInput = {
   name: string
   type: string
   capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robot_component_slots?: Prisma.robot_component_slotsCreateNestedManyWithoutRobot_modelsInput
   organizations: Prisma.organizationsCreateNestedOneWithoutRobot_modelsInput
   robots?: Prisma.robotsCreateNestedManyWithoutRobot_modelsInput
 }
@@ -243,6 +247,7 @@ export type robot_modelsUncheckedCreateInput = {
   name: string
   type: string
   capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robot_component_slots?: Prisma.robot_component_slotsUncheckedCreateNestedManyWithoutRobot_modelsInput
   robots?: Prisma.robotsUncheckedCreateNestedManyWithoutRobot_modelsInput
 }
 
@@ -251,6 +256,7 @@ export type robot_modelsUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robot_component_slots?: Prisma.robot_component_slotsUpdateManyWithoutRobot_modelsNestedInput
   organizations?: Prisma.organizationsUpdateOneRequiredWithoutRobot_modelsNestedInput
   robots?: Prisma.robotsUpdateManyWithoutRobot_modelsNestedInput
 }
@@ -261,6 +267,7 @@ export type robot_modelsUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robot_component_slots?: Prisma.robot_component_slotsUncheckedUpdateManyWithoutRobot_modelsNestedInput
   robots?: Prisma.robotsUncheckedUpdateManyWithoutRobot_modelsNestedInput
 }
 
@@ -385,11 +392,26 @@ export type robot_modelsUpdateOneRequiredWithoutRobotsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.robot_modelsUpdateToOneWithWhereWithoutRobotsInput, Prisma.robot_modelsUpdateWithoutRobotsInput>, Prisma.robot_modelsUncheckedUpdateWithoutRobotsInput>
 }
 
+export type robot_modelsCreateNestedOneWithoutRobot_component_slotsInput = {
+  create?: Prisma.XOR<Prisma.robot_modelsCreateWithoutRobot_component_slotsInput, Prisma.robot_modelsUncheckedCreateWithoutRobot_component_slotsInput>
+  connectOrCreate?: Prisma.robot_modelsCreateOrConnectWithoutRobot_component_slotsInput
+  connect?: Prisma.robot_modelsWhereUniqueInput
+}
+
+export type robot_modelsUpdateOneRequiredWithoutRobot_component_slotsNestedInput = {
+  create?: Prisma.XOR<Prisma.robot_modelsCreateWithoutRobot_component_slotsInput, Prisma.robot_modelsUncheckedCreateWithoutRobot_component_slotsInput>
+  connectOrCreate?: Prisma.robot_modelsCreateOrConnectWithoutRobot_component_slotsInput
+  upsert?: Prisma.robot_modelsUpsertWithoutRobot_component_slotsInput
+  connect?: Prisma.robot_modelsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.robot_modelsUpdateToOneWithWhereWithoutRobot_component_slotsInput, Prisma.robot_modelsUpdateWithoutRobot_component_slotsInput>, Prisma.robot_modelsUncheckedUpdateWithoutRobot_component_slotsInput>
+}
+
 export type robot_modelsCreateWithoutOrganizationsInput = {
   id?: string
   name: string
   type: string
   capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robot_component_slots?: Prisma.robot_component_slotsCreateNestedManyWithoutRobot_modelsInput
   robots?: Prisma.robotsCreateNestedManyWithoutRobot_modelsInput
 }
 
@@ -398,6 +420,7 @@ export type robot_modelsUncheckedCreateWithoutOrganizationsInput = {
   name: string
   type: string
   capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robot_component_slots?: Prisma.robot_component_slotsUncheckedCreateNestedManyWithoutRobot_modelsInput
   robots?: Prisma.robotsUncheckedCreateNestedManyWithoutRobot_modelsInput
 }
 
@@ -443,6 +466,7 @@ export type robot_modelsCreateWithoutRobotsInput = {
   name: string
   type: string
   capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robot_component_slots?: Prisma.robot_component_slotsCreateNestedManyWithoutRobot_modelsInput
   organizations: Prisma.organizationsCreateNestedOneWithoutRobot_modelsInput
 }
 
@@ -452,6 +476,7 @@ export type robot_modelsUncheckedCreateWithoutRobotsInput = {
   name: string
   type: string
   capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robot_component_slots?: Prisma.robot_component_slotsUncheckedCreateNestedManyWithoutRobot_modelsInput
 }
 
 export type robot_modelsCreateOrConnectWithoutRobotsInput = {
@@ -475,6 +500,7 @@ export type robot_modelsUpdateWithoutRobotsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robot_component_slots?: Prisma.robot_component_slotsUpdateManyWithoutRobot_modelsNestedInput
   organizations?: Prisma.organizationsUpdateOneRequiredWithoutRobot_modelsNestedInput
 }
 
@@ -484,6 +510,59 @@ export type robot_modelsUncheckedUpdateWithoutRobotsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robot_component_slots?: Prisma.robot_component_slotsUncheckedUpdateManyWithoutRobot_modelsNestedInput
+}
+
+export type robot_modelsCreateWithoutRobot_component_slotsInput = {
+  id?: string
+  name: string
+  type: string
+  capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  organizations: Prisma.organizationsCreateNestedOneWithoutRobot_modelsInput
+  robots?: Prisma.robotsCreateNestedManyWithoutRobot_modelsInput
+}
+
+export type robot_modelsUncheckedCreateWithoutRobot_component_slotsInput = {
+  id?: string
+  org_id: string
+  name: string
+  type: string
+  capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robots?: Prisma.robotsUncheckedCreateNestedManyWithoutRobot_modelsInput
+}
+
+export type robot_modelsCreateOrConnectWithoutRobot_component_slotsInput = {
+  where: Prisma.robot_modelsWhereUniqueInput
+  create: Prisma.XOR<Prisma.robot_modelsCreateWithoutRobot_component_slotsInput, Prisma.robot_modelsUncheckedCreateWithoutRobot_component_slotsInput>
+}
+
+export type robot_modelsUpsertWithoutRobot_component_slotsInput = {
+  update: Prisma.XOR<Prisma.robot_modelsUpdateWithoutRobot_component_slotsInput, Prisma.robot_modelsUncheckedUpdateWithoutRobot_component_slotsInput>
+  create: Prisma.XOR<Prisma.robot_modelsCreateWithoutRobot_component_slotsInput, Prisma.robot_modelsUncheckedCreateWithoutRobot_component_slotsInput>
+  where?: Prisma.robot_modelsWhereInput
+}
+
+export type robot_modelsUpdateToOneWithWhereWithoutRobot_component_slotsInput = {
+  where?: Prisma.robot_modelsWhereInput
+  data: Prisma.XOR<Prisma.robot_modelsUpdateWithoutRobot_component_slotsInput, Prisma.robot_modelsUncheckedUpdateWithoutRobot_component_slotsInput>
+}
+
+export type robot_modelsUpdateWithoutRobot_component_slotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  organizations?: Prisma.organizationsUpdateOneRequiredWithoutRobot_modelsNestedInput
+  robots?: Prisma.robotsUpdateManyWithoutRobot_modelsNestedInput
+}
+
+export type robot_modelsUncheckedUpdateWithoutRobot_component_slotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  org_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robots?: Prisma.robotsUncheckedUpdateManyWithoutRobot_modelsNestedInput
 }
 
 export type robot_modelsCreateManyOrganizationsInput = {
@@ -498,6 +577,7 @@ export type robot_modelsUpdateWithoutOrganizationsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robot_component_slots?: Prisma.robot_component_slotsUpdateManyWithoutRobot_modelsNestedInput
   robots?: Prisma.robotsUpdateManyWithoutRobot_modelsNestedInput
 }
 
@@ -506,6 +586,7 @@ export type robot_modelsUncheckedUpdateWithoutOrganizationsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   capabilities?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  robot_component_slots?: Prisma.robot_component_slotsUncheckedUpdateManyWithoutRobot_modelsNestedInput
   robots?: Prisma.robotsUncheckedUpdateManyWithoutRobot_modelsNestedInput
 }
 
@@ -522,10 +603,12 @@ export type robot_modelsUncheckedUpdateManyWithoutOrganizationsInput = {
  */
 
 export type Robot_modelsCountOutputType = {
+  robot_component_slots: number
   robots: number
 }
 
 export type Robot_modelsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  robot_component_slots?: boolean | Robot_modelsCountOutputTypeCountRobot_component_slotsArgs
   robots?: boolean | Robot_modelsCountOutputTypeCountRobotsArgs
 }
 
@@ -542,6 +625,13 @@ export type Robot_modelsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
 /**
  * Robot_modelsCountOutputType without action
  */
+export type Robot_modelsCountOutputTypeCountRobot_component_slotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.robot_component_slotsWhereInput
+}
+
+/**
+ * Robot_modelsCountOutputType without action
+ */
 export type Robot_modelsCountOutputTypeCountRobotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.robotsWhereInput
 }
@@ -553,6 +643,7 @@ export type robot_modelsSelect<ExtArgs extends runtime.Types.Extensions.Internal
   name?: boolean
   type?: boolean
   capabilities?: boolean
+  robot_component_slots?: boolean | Prisma.robot_models$robot_component_slotsArgs<ExtArgs>
   organizations?: boolean | Prisma.organizationsDefaultArgs<ExtArgs>
   robots?: boolean | Prisma.robot_models$robotsArgs<ExtArgs>
   _count?: boolean | Prisma.Robot_modelsCountOutputTypeDefaultArgs<ExtArgs>
@@ -586,6 +677,7 @@ export type robot_modelsSelectScalar = {
 
 export type robot_modelsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "org_id" | "name" | "type" | "capabilities", ExtArgs["result"]["robot_models"]>
 export type robot_modelsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  robot_component_slots?: boolean | Prisma.robot_models$robot_component_slotsArgs<ExtArgs>
   organizations?: boolean | Prisma.organizationsDefaultArgs<ExtArgs>
   robots?: boolean | Prisma.robot_models$robotsArgs<ExtArgs>
   _count?: boolean | Prisma.Robot_modelsCountOutputTypeDefaultArgs<ExtArgs>
@@ -600,6 +692,7 @@ export type robot_modelsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types
 export type $robot_modelsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "robot_models"
   objects: {
+    robot_component_slots: Prisma.$robot_component_slotsPayload<ExtArgs>[]
     organizations: Prisma.$organizationsPayload<ExtArgs>
     robots: Prisma.$robotsPayload<ExtArgs>[]
   }
@@ -1003,6 +1096,7 @@ readonly fields: robot_modelsFieldRefs;
  */
 export interface Prisma__robot_modelsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  robot_component_slots<T extends Prisma.robot_models$robot_component_slotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.robot_models$robot_component_slotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$robot_component_slotsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   organizations<T extends Prisma.organizationsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.organizationsDefaultArgs<ExtArgs>>): Prisma.Prisma__organizationsClient<runtime.Types.Result.GetResult<Prisma.$organizationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   robots<T extends Prisma.robot_models$robotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.robot_models$robotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$robotsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1437,6 +1531,30 @@ export type robot_modelsDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many robot_models to delete.
    */
   limit?: number
+}
+
+/**
+ * robot_models.robot_component_slots
+ */
+export type robot_models$robot_component_slotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the robot_component_slots
+   */
+  select?: Prisma.robot_component_slotsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the robot_component_slots
+   */
+  omit?: Prisma.robot_component_slotsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.robot_component_slotsInclude<ExtArgs> | null
+  where?: Prisma.robot_component_slotsWhereInput
+  orderBy?: Prisma.robot_component_slotsOrderByWithRelationInput | Prisma.robot_component_slotsOrderByWithRelationInput[]
+  cursor?: Prisma.robot_component_slotsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Robot_component_slotsScalarFieldEnum | Prisma.Robot_component_slotsScalarFieldEnum[]
 }
 
 /**

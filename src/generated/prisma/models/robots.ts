@@ -335,6 +335,7 @@ export type robotsWhereInput = {
   updated_at?: Prisma.DateTimeFilter<"robots"> | Date | string
   audit_events?: Prisma.Audit_eventsListRelationFilter
   certificate_operations?: Prisma.XOR<Prisma.Certificate_operationsNullableScalarRelationFilter, Prisma.certificate_operationsWhereInput> | null
+  device_assignments?: Prisma.Device_assignmentsListRelationFilter
   notifications?: Prisma.NotificationsListRelationFilter
   registration_requests?: Prisma.XOR<Prisma.Registration_requestsNullableScalarRelationFilter, Prisma.registration_requestsWhereInput> | null
   robot_certificates?: Prisma.XOR<Prisma.Robot_certificatesNullableScalarRelationFilter, Prisma.robot_certificatesWhereInput> | null
@@ -368,6 +369,7 @@ export type robotsOrderByWithRelationInput = {
   updated_at?: Prisma.SortOrder
   audit_events?: Prisma.audit_eventsOrderByRelationAggregateInput
   certificate_operations?: Prisma.certificate_operationsOrderByWithRelationInput
+  device_assignments?: Prisma.device_assignmentsOrderByRelationAggregateInput
   notifications?: Prisma.notificationsOrderByRelationAggregateInput
   registration_requests?: Prisma.registration_requestsOrderByWithRelationInput
   robot_certificates?: Prisma.robot_certificatesOrderByWithRelationInput
@@ -407,6 +409,7 @@ export type robotsWhereUniqueInput = Prisma.AtLeast<{
   updated_at?: Prisma.DateTimeFilter<"robots"> | Date | string
   audit_events?: Prisma.Audit_eventsListRelationFilter
   certificate_operations?: Prisma.XOR<Prisma.Certificate_operationsNullableScalarRelationFilter, Prisma.certificate_operationsWhereInput> | null
+  device_assignments?: Prisma.Device_assignmentsListRelationFilter
   notifications?: Prisma.NotificationsListRelationFilter
   registration_requests?: Prisma.XOR<Prisma.Registration_requestsNullableScalarRelationFilter, Prisma.registration_requestsWhereInput> | null
   robot_certificates?: Prisma.XOR<Prisma.Robot_certificatesNullableScalarRelationFilter, Prisma.robot_certificatesWhereInput> | null
@@ -490,6 +493,7 @@ export type robotsCreateInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesCreateNestedOneWithoutRobotsInput
@@ -523,6 +527,7 @@ export type robotsUncheckedCreateInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsUncheckedCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsUncheckedCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsUncheckedCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesUncheckedCreateNestedOneWithoutRobotsInput
@@ -548,6 +553,7 @@ export type robotsUpdateInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUpdateOneWithoutRobotsNestedInput
@@ -581,6 +587,7 @@ export type robotsUncheckedUpdateInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUncheckedUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUncheckedUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUncheckedUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUncheckedUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUncheckedUpdateOneWithoutRobotsNestedInput
@@ -1035,6 +1042,20 @@ export type robotsUncheckedUpdateManyWithoutSitesNestedInput = {
   deleteMany?: Prisma.robotsScalarWhereInput | Prisma.robotsScalarWhereInput[]
 }
 
+export type robotsCreateNestedOneWithoutDevice_assignmentsInput = {
+  create?: Prisma.XOR<Prisma.robotsCreateWithoutDevice_assignmentsInput, Prisma.robotsUncheckedCreateWithoutDevice_assignmentsInput>
+  connectOrCreate?: Prisma.robotsCreateOrConnectWithoutDevice_assignmentsInput
+  connect?: Prisma.robotsWhereUniqueInput
+}
+
+export type robotsUpdateOneRequiredWithoutDevice_assignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.robotsCreateWithoutDevice_assignmentsInput, Prisma.robotsUncheckedCreateWithoutDevice_assignmentsInput>
+  connectOrCreate?: Prisma.robotsCreateOrConnectWithoutDevice_assignmentsInput
+  upsert?: Prisma.robotsUpsertWithoutDevice_assignmentsInput
+  connect?: Prisma.robotsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.robotsUpdateToOneWithWhereWithoutDevice_assignmentsInput, Prisma.robotsUpdateWithoutDevice_assignmentsInput>, Prisma.robotsUncheckedUpdateWithoutDevice_assignmentsInput>
+}
+
 export type robotsCreateWithoutAudit_eventsInput = {
   id?: string
   display_id: string
@@ -1053,6 +1074,7 @@ export type robotsCreateWithoutAudit_eventsInput = {
   created_at?: Date | string
   updated_at?: Date | string
   certificate_operations?: Prisma.certificate_operationsCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesCreateNestedOneWithoutRobotsInput
@@ -1085,6 +1107,7 @@ export type robotsUncheckedCreateWithoutAudit_eventsInput = {
   created_at?: Date | string
   updated_at?: Date | string
   certificate_operations?: Prisma.certificate_operationsUncheckedCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsUncheckedCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsUncheckedCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesUncheckedCreateNestedOneWithoutRobotsInput
@@ -1125,6 +1148,7 @@ export type robotsUpdateWithoutAudit_eventsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   certificate_operations?: Prisma.certificate_operationsUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUpdateOneWithoutRobotsNestedInput
@@ -1157,6 +1181,7 @@ export type robotsUncheckedUpdateWithoutAudit_eventsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   certificate_operations?: Prisma.certificate_operationsUncheckedUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUncheckedUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUncheckedUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUncheckedUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUncheckedUpdateOneWithoutRobotsNestedInput
@@ -1181,6 +1206,7 @@ export type robotsCreateWithoutCertificate_operationsInput = {
   created_at?: Date | string
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesCreateNestedOneWithoutRobotsInput
@@ -1213,6 +1239,7 @@ export type robotsUncheckedCreateWithoutCertificate_operationsInput = {
   created_at?: Date | string
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsUncheckedCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsUncheckedCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesUncheckedCreateNestedOneWithoutRobotsInput
@@ -1253,6 +1280,7 @@ export type robotsUpdateWithoutCertificate_operationsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUpdateManyWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUpdateOneWithoutRobotsNestedInput
@@ -1285,6 +1313,7 @@ export type robotsUncheckedUpdateWithoutCertificate_operationsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUncheckedUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUncheckedUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUncheckedUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUncheckedUpdateOneWithoutRobotsNestedInput
@@ -1310,6 +1339,7 @@ export type robotsCreateWithoutNotificationsInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesCreateNestedOneWithoutRobotsInput
   robot_groups?: Prisma.robot_groupsCreateNestedManyWithoutRobotsInput
@@ -1342,6 +1372,7 @@ export type robotsUncheckedCreateWithoutNotificationsInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsUncheckedCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsUncheckedCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsUncheckedCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesUncheckedCreateNestedOneWithoutRobotsInput
   robot_groups?: Prisma.robot_groupsUncheckedCreateNestedManyWithoutRobotsInput
@@ -1382,6 +1413,7 @@ export type robotsUpdateWithoutNotificationsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUpdateOneWithoutRobotsNestedInput
   robot_groups?: Prisma.robot_groupsUpdateManyWithoutRobotsNestedInput
@@ -1414,6 +1446,7 @@ export type robotsUncheckedUpdateWithoutNotificationsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUncheckedUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUncheckedUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUncheckedUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUncheckedUpdateOneWithoutRobotsNestedInput
   robot_groups?: Prisma.robot_groupsUncheckedUpdateManyWithoutRobotsNestedInput
@@ -1438,6 +1471,7 @@ export type robotsCreateWithoutOrganizationsInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesCreateNestedOneWithoutRobotsInput
@@ -1469,6 +1503,7 @@ export type robotsUncheckedCreateWithoutOrganizationsInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsUncheckedCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsUncheckedCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsUncheckedCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesUncheckedCreateNestedOneWithoutRobotsInput
@@ -1546,6 +1581,7 @@ export type robotsCreateWithoutOwnersInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesCreateNestedOneWithoutRobotsInput
@@ -1576,6 +1612,7 @@ export type robotsUncheckedCreateWithoutOwnersInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsUncheckedCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsUncheckedCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsUncheckedCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesUncheckedCreateNestedOneWithoutRobotsInput
@@ -1627,6 +1664,7 @@ export type robotsCreateWithoutRegistration_requestsInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsCreateNestedManyWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesCreateNestedOneWithoutRobotsInput
   robot_groups?: Prisma.robot_groupsCreateNestedManyWithoutRobotsInput
@@ -1659,6 +1697,7 @@ export type robotsUncheckedCreateWithoutRegistration_requestsInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsUncheckedCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsUncheckedCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesUncheckedCreateNestedOneWithoutRobotsInput
   robot_groups?: Prisma.robot_groupsUncheckedCreateNestedManyWithoutRobotsInput
@@ -1699,6 +1738,7 @@ export type robotsUpdateWithoutRegistration_requestsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUpdateManyWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUpdateOneWithoutRobotsNestedInput
   robot_groups?: Prisma.robot_groupsUpdateManyWithoutRobotsNestedInput
@@ -1731,6 +1771,7 @@ export type robotsUncheckedUpdateWithoutRegistration_requestsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUncheckedUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUncheckedUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUncheckedUpdateManyWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUncheckedUpdateOneWithoutRobotsNestedInput
   robot_groups?: Prisma.robot_groupsUncheckedUpdateManyWithoutRobotsNestedInput
@@ -1755,6 +1796,7 @@ export type robotsCreateWithoutRobot_certificatesInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsCreateNestedOneWithoutRobotsInput
   robot_groups?: Prisma.robot_groupsCreateNestedManyWithoutRobotsInput
@@ -1787,6 +1829,7 @@ export type robotsUncheckedCreateWithoutRobot_certificatesInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsUncheckedCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsUncheckedCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsUncheckedCreateNestedOneWithoutRobotsInput
   robot_groups?: Prisma.robot_groupsUncheckedCreateNestedManyWithoutRobotsInput
@@ -1827,6 +1870,7 @@ export type robotsUpdateWithoutRobot_certificatesInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUpdateOneWithoutRobotsNestedInput
   robot_groups?: Prisma.robot_groupsUpdateManyWithoutRobotsNestedInput
@@ -1859,6 +1903,7 @@ export type robotsUncheckedUpdateWithoutRobot_certificatesInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUncheckedUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUncheckedUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUncheckedUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUncheckedUpdateOneWithoutRobotsNestedInput
   robot_groups?: Prisma.robot_groupsUncheckedUpdateManyWithoutRobotsNestedInput
@@ -1883,6 +1928,7 @@ export type robotsCreateWithoutRobot_groupsInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesCreateNestedOneWithoutRobotsInput
@@ -1915,6 +1961,7 @@ export type robotsUncheckedCreateWithoutRobot_groupsInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsUncheckedCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsUncheckedCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsUncheckedCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesUncheckedCreateNestedOneWithoutRobotsInput
@@ -1955,6 +2002,7 @@ export type robotsUpdateWithoutRobot_groupsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUpdateOneWithoutRobotsNestedInput
@@ -1987,6 +2035,7 @@ export type robotsUncheckedUpdateWithoutRobot_groupsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUncheckedUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUncheckedUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUncheckedUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUncheckedUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUncheckedUpdateOneWithoutRobotsNestedInput
@@ -2011,6 +2060,7 @@ export type robotsCreateWithoutRobot_modelsInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesCreateNestedOneWithoutRobotsInput
@@ -2041,6 +2091,7 @@ export type robotsUncheckedCreateWithoutRobot_modelsInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsUncheckedCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsUncheckedCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsUncheckedCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesUncheckedCreateNestedOneWithoutRobotsInput
@@ -2092,6 +2143,7 @@ export type robotsCreateWithoutSitesInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesCreateNestedOneWithoutRobotsInput
@@ -2122,6 +2174,7 @@ export type robotsUncheckedCreateWithoutSitesInput = {
   updated_at?: Date | string
   audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutRobotsInput
   certificate_operations?: Prisma.certificate_operationsUncheckedCreateNestedOneWithoutRobotsInput
+  device_assignments?: Prisma.device_assignmentsUncheckedCreateNestedManyWithoutRobotsInput
   notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutRobotsInput
   registration_requests?: Prisma.registration_requestsUncheckedCreateNestedOneWithoutRobotsInput
   robot_certificates?: Prisma.robot_certificatesUncheckedCreateNestedOneWithoutRobotsInput
@@ -2152,6 +2205,138 @@ export type robotsUpdateWithWhereUniqueWithoutSitesInput = {
 export type robotsUpdateManyWithWhereWithoutSitesInput = {
   where: Prisma.robotsScalarWhereInput
   data: Prisma.XOR<Prisma.robotsUpdateManyMutationInput, Prisma.robotsUncheckedUpdateManyWithoutSitesInput>
+}
+
+export type robotsCreateWithoutDevice_assignmentsInput = {
+  id?: string
+  display_id: string
+  name: string
+  serial: string
+  lifecycle?: string
+  tags?: Prisma.robotsCreatetagsInput | string[]
+  image_url?: string | null
+  last_seen_at?: Date | string | null
+  verified_at?: Date | string | null
+  verified_by?: string | null
+  assigned_at?: Date | string | null
+  archived_at?: Date | string | null
+  demo_online?: boolean
+  version?: number
+  created_at?: Date | string
+  updated_at?: Date | string
+  audit_events?: Prisma.audit_eventsCreateNestedManyWithoutRobotsInput
+  certificate_operations?: Prisma.certificate_operationsCreateNestedOneWithoutRobotsInput
+  notifications?: Prisma.notificationsCreateNestedManyWithoutRobotsInput
+  registration_requests?: Prisma.registration_requestsCreateNestedOneWithoutRobotsInput
+  robot_certificates?: Prisma.robot_certificatesCreateNestedOneWithoutRobotsInput
+  robot_groups?: Prisma.robot_groupsCreateNestedManyWithoutRobotsInput
+  organizations: Prisma.organizationsCreateNestedOneWithoutRobotsInput
+  robot_models: Prisma.robot_modelsCreateNestedOneWithoutRobotsInput
+  owners: Prisma.ownersCreateNestedOneWithoutRobotsInput
+  sites?: Prisma.sitesCreateNestedOneWithoutRobotsInput
+}
+
+export type robotsUncheckedCreateWithoutDevice_assignmentsInput = {
+  id?: string
+  org_id: string
+  display_id: string
+  name: string
+  serial: string
+  model_id: string
+  owner_id: string
+  site_id?: string | null
+  lifecycle?: string
+  tags?: Prisma.robotsCreatetagsInput | string[]
+  image_url?: string | null
+  last_seen_at?: Date | string | null
+  verified_at?: Date | string | null
+  verified_by?: string | null
+  assigned_at?: Date | string | null
+  archived_at?: Date | string | null
+  demo_online?: boolean
+  version?: number
+  created_at?: Date | string
+  updated_at?: Date | string
+  audit_events?: Prisma.audit_eventsUncheckedCreateNestedManyWithoutRobotsInput
+  certificate_operations?: Prisma.certificate_operationsUncheckedCreateNestedOneWithoutRobotsInput
+  notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutRobotsInput
+  registration_requests?: Prisma.registration_requestsUncheckedCreateNestedOneWithoutRobotsInput
+  robot_certificates?: Prisma.robot_certificatesUncheckedCreateNestedOneWithoutRobotsInput
+  robot_groups?: Prisma.robot_groupsUncheckedCreateNestedManyWithoutRobotsInput
+}
+
+export type robotsCreateOrConnectWithoutDevice_assignmentsInput = {
+  where: Prisma.robotsWhereUniqueInput
+  create: Prisma.XOR<Prisma.robotsCreateWithoutDevice_assignmentsInput, Prisma.robotsUncheckedCreateWithoutDevice_assignmentsInput>
+}
+
+export type robotsUpsertWithoutDevice_assignmentsInput = {
+  update: Prisma.XOR<Prisma.robotsUpdateWithoutDevice_assignmentsInput, Prisma.robotsUncheckedUpdateWithoutDevice_assignmentsInput>
+  create: Prisma.XOR<Prisma.robotsCreateWithoutDevice_assignmentsInput, Prisma.robotsUncheckedCreateWithoutDevice_assignmentsInput>
+  where?: Prisma.robotsWhereInput
+}
+
+export type robotsUpdateToOneWithWhereWithoutDevice_assignmentsInput = {
+  where?: Prisma.robotsWhereInput
+  data: Prisma.XOR<Prisma.robotsUpdateWithoutDevice_assignmentsInput, Prisma.robotsUncheckedUpdateWithoutDevice_assignmentsInput>
+}
+
+export type robotsUpdateWithoutDevice_assignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  display_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  lifecycle?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.robotsUpdatetagsInput | string[]
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_seen_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verified_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assigned_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  demo_online?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  audit_events?: Prisma.audit_eventsUpdateManyWithoutRobotsNestedInput
+  certificate_operations?: Prisma.certificate_operationsUpdateOneWithoutRobotsNestedInput
+  notifications?: Prisma.notificationsUpdateManyWithoutRobotsNestedInput
+  registration_requests?: Prisma.registration_requestsUpdateOneWithoutRobotsNestedInput
+  robot_certificates?: Prisma.robot_certificatesUpdateOneWithoutRobotsNestedInput
+  robot_groups?: Prisma.robot_groupsUpdateManyWithoutRobotsNestedInput
+  organizations?: Prisma.organizationsUpdateOneRequiredWithoutRobotsNestedInput
+  robot_models?: Prisma.robot_modelsUpdateOneRequiredWithoutRobotsNestedInput
+  owners?: Prisma.ownersUpdateOneRequiredWithoutRobotsNestedInput
+  sites?: Prisma.sitesUpdateOneWithoutRobotsNestedInput
+}
+
+export type robotsUncheckedUpdateWithoutDevice_assignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  org_id?: Prisma.StringFieldUpdateOperationsInput | string
+  display_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  model_id?: Prisma.StringFieldUpdateOperationsInput | string
+  owner_id?: Prisma.StringFieldUpdateOperationsInput | string
+  site_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lifecycle?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.robotsUpdatetagsInput | string[]
+  image_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_seen_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verified_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assigned_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  demo_online?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutRobotsNestedInput
+  certificate_operations?: Prisma.certificate_operationsUncheckedUpdateOneWithoutRobotsNestedInput
+  notifications?: Prisma.notificationsUncheckedUpdateManyWithoutRobotsNestedInput
+  registration_requests?: Prisma.registration_requestsUncheckedUpdateOneWithoutRobotsNestedInput
+  robot_certificates?: Prisma.robot_certificatesUncheckedUpdateOneWithoutRobotsNestedInput
+  robot_groups?: Prisma.robot_groupsUncheckedUpdateManyWithoutRobotsNestedInput
 }
 
 export type robotsCreateManyOrganizationsInput = {
@@ -2195,6 +2380,7 @@ export type robotsUpdateWithoutOrganizationsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUpdateOneWithoutRobotsNestedInput
@@ -2226,6 +2412,7 @@ export type robotsUncheckedUpdateWithoutOrganizationsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUncheckedUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUncheckedUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUncheckedUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUncheckedUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUncheckedUpdateOneWithoutRobotsNestedInput
@@ -2294,6 +2481,7 @@ export type robotsUpdateWithoutOwnersInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUpdateOneWithoutRobotsNestedInput
@@ -2324,6 +2512,7 @@ export type robotsUncheckedUpdateWithoutOwnersInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUncheckedUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUncheckedUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUncheckedUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUncheckedUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUncheckedUpdateOneWithoutRobotsNestedInput
@@ -2391,6 +2580,7 @@ export type robotsUpdateWithoutRobot_modelsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUpdateOneWithoutRobotsNestedInput
@@ -2421,6 +2611,7 @@ export type robotsUncheckedUpdateWithoutRobot_modelsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUncheckedUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUncheckedUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUncheckedUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUncheckedUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUncheckedUpdateOneWithoutRobotsNestedInput
@@ -2488,6 +2679,7 @@ export type robotsUpdateWithoutSitesInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUpdateOneWithoutRobotsNestedInput
@@ -2518,6 +2710,7 @@ export type robotsUncheckedUpdateWithoutSitesInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audit_events?: Prisma.audit_eventsUncheckedUpdateManyWithoutRobotsNestedInput
   certificate_operations?: Prisma.certificate_operationsUncheckedUpdateOneWithoutRobotsNestedInput
+  device_assignments?: Prisma.device_assignmentsUncheckedUpdateManyWithoutRobotsNestedInput
   notifications?: Prisma.notificationsUncheckedUpdateManyWithoutRobotsNestedInput
   registration_requests?: Prisma.registration_requestsUncheckedUpdateOneWithoutRobotsNestedInput
   robot_certificates?: Prisma.robot_certificatesUncheckedUpdateOneWithoutRobotsNestedInput
@@ -2552,12 +2745,14 @@ export type robotsUncheckedUpdateManyWithoutSitesInput = {
 
 export type RobotsCountOutputType = {
   audit_events: number
+  device_assignments: number
   notifications: number
   robot_groups: number
 }
 
 export type RobotsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   audit_events?: boolean | RobotsCountOutputTypeCountAudit_eventsArgs
+  device_assignments?: boolean | RobotsCountOutputTypeCountDevice_assignmentsArgs
   notifications?: boolean | RobotsCountOutputTypeCountNotificationsArgs
   robot_groups?: boolean | RobotsCountOutputTypeCountRobot_groupsArgs
 }
@@ -2577,6 +2772,13 @@ export type RobotsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
  */
 export type RobotsCountOutputTypeCountAudit_eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.audit_eventsWhereInput
+}
+
+/**
+ * RobotsCountOutputType without action
+ */
+export type RobotsCountOutputTypeCountDevice_assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.device_assignmentsWhereInput
 }
 
 /**
@@ -2617,6 +2819,7 @@ export type robotsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   updated_at?: boolean
   audit_events?: boolean | Prisma.robots$audit_eventsArgs<ExtArgs>
   certificate_operations?: boolean | Prisma.robots$certificate_operationsArgs<ExtArgs>
+  device_assignments?: boolean | Prisma.robots$device_assignmentsArgs<ExtArgs>
   notifications?: boolean | Prisma.robots$notificationsArgs<ExtArgs>
   registration_requests?: boolean | Prisma.robots$registration_requestsArgs<ExtArgs>
   robot_certificates?: boolean | Prisma.robots$robot_certificatesArgs<ExtArgs>
@@ -2709,6 +2912,7 @@ export type robotsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type robotsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   audit_events?: boolean | Prisma.robots$audit_eventsArgs<ExtArgs>
   certificate_operations?: boolean | Prisma.robots$certificate_operationsArgs<ExtArgs>
+  device_assignments?: boolean | Prisma.robots$device_assignmentsArgs<ExtArgs>
   notifications?: boolean | Prisma.robots$notificationsArgs<ExtArgs>
   registration_requests?: boolean | Prisma.robots$registration_requestsArgs<ExtArgs>
   robot_certificates?: boolean | Prisma.robots$robot_certificatesArgs<ExtArgs>
@@ -2737,6 +2941,7 @@ export type $robotsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     audit_events: Prisma.$audit_eventsPayload<ExtArgs>[]
     certificate_operations: Prisma.$certificate_operationsPayload<ExtArgs> | null
+    device_assignments: Prisma.$device_assignmentsPayload<ExtArgs>[]
     notifications: Prisma.$notificationsPayload<ExtArgs>[]
     registration_requests: Prisma.$registration_requestsPayload<ExtArgs> | null
     robot_certificates: Prisma.$robot_certificatesPayload<ExtArgs> | null
@@ -3163,6 +3368,7 @@ export interface Prisma__robotsClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   audit_events<T extends Prisma.robots$audit_eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.robots$audit_eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$audit_eventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   certificate_operations<T extends Prisma.robots$certificate_operationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.robots$certificate_operationsArgs<ExtArgs>>): Prisma.Prisma__certificate_operationsClient<runtime.Types.Result.GetResult<Prisma.$certificate_operationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  device_assignments<T extends Prisma.robots$device_assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.robots$device_assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$device_assignmentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.robots$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.robots$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$notificationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   registration_requests<T extends Prisma.robots$registration_requestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.robots$registration_requestsArgs<ExtArgs>>): Prisma.Prisma__registration_requestsClient<runtime.Types.Result.GetResult<Prisma.$registration_requestsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   robot_certificates<T extends Prisma.robots$robot_certificatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.robots$robot_certificatesArgs<ExtArgs>>): Prisma.Prisma__robot_certificatesClient<runtime.Types.Result.GetResult<Prisma.$robot_certificatesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3661,6 +3867,30 @@ export type robots$certificate_operationsArgs<ExtArgs extends runtime.Types.Exte
    */
   include?: Prisma.certificate_operationsInclude<ExtArgs> | null
   where?: Prisma.certificate_operationsWhereInput
+}
+
+/**
+ * robots.device_assignments
+ */
+export type robots$device_assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the device_assignments
+   */
+  select?: Prisma.device_assignmentsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the device_assignments
+   */
+  omit?: Prisma.device_assignmentsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.device_assignmentsInclude<ExtArgs> | null
+  where?: Prisma.device_assignmentsWhereInput
+  orderBy?: Prisma.device_assignmentsOrderByWithRelationInput | Prisma.device_assignmentsOrderByWithRelationInput[]
+  cursor?: Prisma.device_assignmentsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Device_assignmentsScalarFieldEnum | Prisma.Device_assignmentsScalarFieldEnum[]
 }
 
 /**

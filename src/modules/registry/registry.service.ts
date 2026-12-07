@@ -216,6 +216,13 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
       orgs,
       activeMembership: orgs.find((org) => org.orgId === a.orgId)!,
       permissions,
+      devicePermissions: [
+        'read',
+        ...(a.role !== 'viewer'
+          ? ['export', 'create', 'edit', 'assign', 'manageServices']
+          : []),
+        ...(a.role === 'administrator' ? ['retire'] : []),
+      ],
     };
   }
   list(a: Actor, q: RobotQuery) {
@@ -329,6 +336,19 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
           throw new ConflictException(
             'Serial and model can only change while pending.',
           );
+        if (
+          d.modelId !== undefined &&
+          d.modelId !== r.model.id &&
+          (
+            await c.query(
+              'SELECT id FROM registry.device_assignments WHERE org_id=$1 AND robot_id=$2 AND ended_at IS NULL LIMIT 1',
+              [a.orgId, id],
+            )
+          ).rowCount
+        )
+          throw new ConflictException(
+            'Unassign all devices before changing the robot model.',
+          );
         const identityChanged =
           (d.serial !== undefined && d.serial !== r.serial) ||
           (d.modelId !== undefined && d.modelId !== r.model.id);
@@ -392,6 +412,17 @@ export class RegistryService implements OnModuleInit, OnModuleDestroy {
         const r = await this.version(c, a, id, d.version);
         if (r.lifecycle === 'retired')
           throw new ConflictException('Robot is already retired.');
+        if (
+          (
+            await c.query(
+              'SELECT id FROM registry.device_assignments WHERE org_id=$1 AND robot_id=$2 AND ended_at IS NULL LIMIT 1',
+              [a.orgId, id],
+            )
+          ).rowCount
+        )
+          throw new ConflictException(
+            'Unassign all devices before archiving this robot.',
+          );
         const real = (
           await c.query(
             'SELECT id FROM registry.robot_certificates WHERE org_id=$1 AND robot_id=$2 AND is_demo=false AND revoked_at IS NULL',

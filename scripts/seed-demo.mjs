@@ -1,3 +1,4 @@
+import { seedDevices } from './seed-devices.mjs';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { createHash } from 'node:crypto';
@@ -145,6 +146,7 @@ try {
     },
     { timeout: 60000 },
   );
+  await seedDevices(prisma, userId);
 } catch (error) {
   console.error(error instanceof Error ? error.message : 'Seed failed');
   process.exitCode = 1;

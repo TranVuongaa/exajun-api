@@ -307,7 +307,14 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)(
       await api().get('/docs/').expect(200).expect('Content-Type', /html/);
       const response = await api().get('/docs-json').expect(200);
       const spec = response.body;
-      expect(Object.keys(spec.paths)).toHaveLength(30);
+      expect(
+        Object.entries(spec.paths).filter(
+          ([, path]) =>
+            !Object.values(path as Record<string, { tags?: string[] }>).some(
+              (operation) => operation.tags?.includes('Device Management'),
+            ),
+        ),
+      ).toHaveLength(30);
       expect(
         spec.components.schemas.MeDto.properties.userId.format,
       ).toBeUndefined();

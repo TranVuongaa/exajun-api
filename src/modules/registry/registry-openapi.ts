@@ -1,3 +1,4 @@
+import { deviceOpenApi } from '../device-management/device-openapi.js';
 import type {
   OpenAPIObject,
   ReferenceObject,
@@ -71,12 +72,14 @@ export function registryOpenApi(document: OpenAPIObject): OpenAPIObject {
       const body = operation.requestBody;
       if (body && !('$ref' in body)) {
         const media = body.content['application/json'];
-        if (media?.schema) media.example = sample(media.schema);
+        if (media?.schema && media.example === undefined && !media.examples)
+          media.example = sample(media.schema);
       }
       for (const [status, response] of Object.entries(operation.responses)) {
         if (!response || '$ref' in response) continue;
         const media = response.content?.['application/json'];
-        if (!media?.schema) continue;
+        if (!media?.schema || media.example !== undefined || media.examples)
+          continue;
         if (Number(status) >= 400) {
           const error: Record<string, [string, string]> = {
             '400': ['VALIDATION_ERROR', 'Check required fields and values.'],
@@ -125,5 +128,5 @@ export function registryOpenApi(document: OpenAPIObject): OpenAPIObject {
       }
     }
   }
-  return document;
+  return deviceOpenApi(document);
 }

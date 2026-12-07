@@ -360,6 +360,7 @@ export class MembershipDto {
   @ApiProperty() demo: boolean;
 }
 export class MeDto {
+  @ApiProperty({type: [String], description: 'Device permissions: read, export, create, edit, assign, manageServices, retire.'}) devicePermissions: string[];
   @ApiProperty({ type: [MembershipDto] }) orgs: MembershipDto[];
   @ApiProperty({ type: MembershipDto }) activeMembership: MembershipDto;
   @ApiProperty({
